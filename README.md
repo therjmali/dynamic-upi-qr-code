@@ -1,4 +1,4 @@
-# Dynamic UPI QR Code  ·  v6.1
+# Dynamic UPI QR Code  ·  v6.2
 
 Premium UPI payment QR codes in seconds - for shops, freelancers, and credit card bill collection.
 Create a QR with a pre-filled amount and note that works with every UPI app, share it as a polished card, manage saved QRs in the Library, and let payers open their UPI app in one tap.
@@ -11,9 +11,9 @@ Create a QR with a pre-filled amount and note that works with every UPI app, sha
 - **Full QR Library**: save UPI & Credit Card QRs on-device, search & filter, pin favorites, categorize with tags, open in Editor, directly share JPG + `upi://pay` link, download JPG / SVG directly, preview fullscreen with quick amount override, duplicate, and export/import JSON backups
 - **UPI QR** and **Credit Card QR** (Axis, ICICI, SBI Card, IDFC FIRST, AU, American Express) with separate themes
 - The BHIM mark sits in the centre of every QR (scan-tested), including exports
-- **iOS-Inspired Liquid Glass UI**: translucent frosted glass panels, specular rim lighting, refractive aurora backdrop, and edge-to-edge Android system bars
+- **BitChord-Inspired Liquid Glass UI**: crisp `#FFFFFF`/`#F7F7F9` light mode & true OLED `#000000`/`#0D0D0F` dark mode with `#FA2D48` accent, specular `45°` glass rim highlights, wide Apple-green switches, and lifted-pill dock physics
 - **Dynamic Live Status Pill**: real-time status & 1-tap fullscreen QR presentation (`⛶ Present`) from both Editor and Library
-- **Four Premium Card Designs**: Emerald Aurora, Crystal Glass, Midnight Gold, and Bharat Tricolor — swipe the card to switch
+- **Five Premium Card Designs**: Emerald Aurora, BitChord Obsidian, Crystal Glass, Midnight Gold, and Bharat Tricolor — swipe the card to switch
 - Upload or paste an existing QR and every detail is filled in automatically
 - Download as JPG or SVG, share the card with the real `upi://pay?...` link, or copy a web pay link
 - Payer page that opens Google Pay, PhonePe, Paytm or any UPI app directly

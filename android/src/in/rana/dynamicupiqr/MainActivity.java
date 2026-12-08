@@ -54,8 +54,8 @@ import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Dynamic UPI QR Code - Android app (v6.1).
- * Hosts the bundled web app in a WebView, fully offline, with edge-to-edge Liquid Glass system bars and native helpers.
+ * Dynamic UPI QR Code - Android app (v6.2).
+ * Hosts the bundled web app in a WebView, fully offline, with BitChord-inspired edge-to-edge Liquid Glass and native helpers.
  *
  * Startup is deliberately defensive: nothing here registers broadcast receivers or touches APIs that
  * newer Android versions restrict, and any unexpected failure is recorded and shown instead of silently exiting.
@@ -64,7 +64,7 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.local";
     private static final String ORIGIN = "https://" + HOST + "/index.html";
     private static final String WEB_FALLBACK = "https://therjmali.github.io/dynamic-upi-qr-code/";
-    private static final String VERSION_FALLBACK = "6.1";
+    private static final String VERSION_FALLBACK = "6.2";
     private static final float WEB_SCALE = 0.88f;
     private static final int REQ_FILE = 71;
 
@@ -83,7 +83,7 @@ public class MainActivity extends Activity {
         setupEdgeToEdge();
         try {
             web = new WebView(this);
-            web.setBackgroundColor(0xFFF4F7FB);
+            web.setBackgroundColor(0xFFFFFFFF);
             web.setFitsSystemWindows(false);
             setupInsets();
             setContentView(web);
@@ -690,7 +690,7 @@ public class MainActivity extends Activity {
             runOnUiThread(new Runnable() {
                 public void run() {
                     try {
-                        if (web != null) web.setBackgroundColor(dark ? 0xFF070D12 : 0xFFF4F7FB);
+                        if (web != null) web.setBackgroundColor(dark ? 0xFF000000 : 0xFFFFFFFF);
                         Window w = getWindow();
                         w.setStatusBarColor(Color.TRANSPARENT);
                         w.setNavigationBarColor(Color.TRANSPARENT);

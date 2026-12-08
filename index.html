@@ -7,48 +7,51 @@
 <script>try{var s=location.search,q=new URLSearchParams(s);if(/[?&]pa=/.test(s)&&!/[?&]edit=/.test(s))document.documentElement.classList.add("payview");var m=q.get("tab")||localStorage.getItem("dupi.mode");if(m==="cc")document.documentElement.dataset.mode="cc"}catch(e){}</script>
 <title>Dynamic UPI QR Code Generator – Free, Private, No Signup</title>
 <meta name="description" content="Create dynamic UPI QR codes with a pre-filled amount and note. Works with Google Pay, PhonePe, Paytm, BHIM and all UPI apps. Runs entirely in your browser.">
-<meta name="theme-color" content="#eef4f8">
+<meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="UPI QR">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="application-name" content="Dynamic UPI QR Code"><meta name="version" content="6.1">
+<meta name="application-name" content="Dynamic UPI QR Code"><meta name="version" content="6.2">
 <style>@font-face{font-family:"Sora";font-style:normal;font-display:swap;font-weight:100 800;src:url(fonts/sora-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Inter";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Inter";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-rupee.woff2) format("woff2");unicode-range:U+20B9}
+/* BitChord Theme Tokens (Light #FFFFFF/#F7F7F9/#F2F2F7 · OLED Dark #000000/#0D0D0F/#1C1C1E · Accent #FA2D48) */
 :root{
- --fd:"Sora","Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif;
- --fb:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif;
+ --fd:"Sora","Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;
+ --fb:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
- --bg:#eaf2f7;--ink:#091820;--mute:#4f6470;--line:rgba(15,45,60,.11);
- --glass:rgba(255,255,255,.58);--glass-hi:rgba(255,255,255,.8);--glass-well:rgba(241,247,252,.56);--glass-btn:rgba(255,255,255,.68);
- --solid:#fff;--field:rgba(244,249,253,.62);
- --brand:#0d9488;--brand2:#0ea5e9;--accent:#6366f1;--brand-ink:#fff;--err:#dc2626;
- --rim:linear-gradient(140deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.42) 45%,rgba(255,255,255,.16) 75%,rgba(255,255,255,.72) 100%);
- --shadow:0 1.5px 0 rgba(255,255,255,.88) inset,0 -1px 0 rgba(12,42,58,.05) inset,0 26px 56px -22px rgba(10,48,68,.24),0 4px 14px -4px rgba(10,48,68,.08);
+ --bg:#ffffff;--ink:#000000;--mute:#6e6e73;--line:rgba(0,0,0,.09);
+ --glass:rgba(247,247,249,.68);--glass-hi:rgba(250,250,250,.82);--glass-well:rgba(242,242,247,.76);--glass-btn:rgba(250,250,250,.72);
+ --solid:#f7f7f9;--field:#f2f2f7;
+ --brand:#fa2d48;--brand2:#ff4f67;--accent:#0a84ff;--brand-ink:#fff;--err:#ff3b30;--ios-green:#34c759;
+ --rim:linear-gradient(135deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.45) 45%,rgba(0,0,0,.06) 80%,rgba(255,255,255,.6) 100%);
+ --shadow:0 1.5px 0 rgba(255,255,255,.92) inset,0 -0.5px 0 rgba(0,0,0,.06) inset,0 22px 48px -22px rgba(0,0,0,.16),0 4px 12px -4px rgba(0,0,0,.06);
  --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.46,.64,1);
- --fade:rgba(255,255,255,.82);
- --glow1:rgba(20,184,166,.34);--glow2:rgba(56,189,248,.28);--glow3:rgba(99,102,241,.24);
+ --fade:rgba(255,255,255,.88);
+ --glow1:rgba(250,45,72,.13);--glow2:rgba(10,132,255,.11);--glow3:rgba(191,90,242,.10);
+ --dock-pill:rgba(255,255,255,.78);
 }
 :root[data-theme=dark]{
- --bg:#050b10;--ink:#edf5f8;--mute:#93aab6;--line:rgba(255,255,255,.11);
- --glass:rgba(15,24,33,.58);--glass-hi:rgba(22,35,48,.76);--glass-well:rgba(8,14,20,.54);--glass-btn:rgba(255,255,255,.08);
- --solid:#0f1923;--field:rgba(10,18,26,.58);
- --brand:#2dd4bf;--brand2:#38bdf8;--accent:#818cf8;--brand-ink:#031c1a;--err:#fb7185;
- --rim:linear-gradient(140deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,.09) 45%,rgba(255,255,255,.03) 75%,rgba(255,255,255,.18) 100%);
- --shadow:0 1px 0 rgba(255,255,255,.16) inset,0 -1px 0 rgba(0,0,0,.35) inset,0 28px 64px -22px rgba(0,0,0,.86),0 6px 18px -6px rgba(0,0,0,.55);
- --fade:rgba(15,24,33,.88);
- --glow1:rgba(45,212,191,.22);--glow2:rgba(56,189,248,.18);--glow3:rgba(129,140,248,.2);
+ --bg:#000000;--ink:#ffffff;--mute:#8e8e93;--line:rgba(255,255,255,.11);
+ --glass:rgba(18,18,20,.64);--glass-hi:rgba(28,28,30,.78);--glass-well:rgba(28,28,30,.66);--glass-btn:rgba(28,28,30,.7);
+ --solid:#0d0d0f;--field:#1c1c1e;
+ --brand:#fa2d48;--brand2:#ff4d67;--accent:#0a84ff;--brand-ink:#fff;--err:#ff453a;--ios-green:#34c759;
+ --rim:linear-gradient(135deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.12) 45%,rgba(255,255,255,.04) 75%,rgba(255,255,255,.2) 100%);
+ --shadow:0 1px 0 rgba(255,255,255,.14) inset,0 -0.5px 0 rgba(255,255,255,.06) inset,0 26px 60px -20px rgba(0,0,0,.92),0 6px 18px -6px rgba(0,0,0,.65);
+ --fade:rgba(13,13,15,.92);
+ --glow1:rgba(250,45,72,.16);--glow2:rgba(94,92,230,.15);--glow3:rgba(10,132,255,.12);
+ --dock-pill:rgba(255,255,255,.14);
 }
 html[data-mode=cc]{
- --brand:#6d28d9;--brand2:#ec4899;--accent:#4f46e5;
- --glow1:rgba(124,58,237,.32);--glow2:rgba(236,72,153,.24);--glow3:rgba(59,130,246,.22);
+ --brand:#bf5af2;--brand2:#fa2d48;--accent:#5e5ce6;
+ --glow1:rgba(191,90,242,.15);--glow2:rgba(250,45,72,.12);--glow3:rgba(94,92,230,.12);
 }
 :root[data-theme=dark][data-mode=cc]{
- --brand:#a78bfa;--brand2:#f472b6;--accent:#818cf8;--brand-ink:#14072f;
- --glow1:rgba(139,92,246,.24);--glow2:rgba(244,114,182,.18);--glow3:rgba(99,102,241,.2);
+ --brand:#bf5af2;--brand2:#ff375f;--accent:#5e5ce6;--brand-ink:#fff;
+ --glow1:rgba(191,90,242,.20);--glow2:rgba(250,45,72,.15);--glow3:rgba(94,92,230,.15);
 }
 
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -73,47 +76,47 @@ body::after{
 .wrap{max-width:1060px;margin:0 auto;padding:0 16px calc(114px + var(--sab))}
 html.payview .wrap{padding-bottom:calc(36px + var(--sab))}
 
-/* Sticky Edge-to-Edge Frosted Liquid Glass Header + Dynamic Live Status Pill */
+/* BitChord TopFadeBlur Sticky Header & Apple Music Dynamic Status Pill */
 .ghd{
  position:sticky;top:0;z-index:35;
  margin:0 -16px 14px;padding:calc(10px + var(--sat)) 16px 10px;
- transition:background .35s,backdrop-filter .35s,box-shadow .35s,border-color .35s;
- border-bottom:1px solid transparent;
+ transition:background .3s,backdrop-filter .3s,box-shadow .3s,border-color .3s;
+ border-bottom:0.5px solid transparent;
 }
 body.scrolled .ghd{
- background:color-mix(in srgb,var(--glass-hi) 82%,transparent);
- backdrop-filter:blur(28px) saturate(1.95);-webkit-backdrop-filter:blur(28px) saturate(1.95);
- border-bottom-color:color-mix(in srgb,var(--ink) 8%,transparent);
- box-shadow:0 14px 36px -22px rgba(8,28,42,.32);
+ background:color-mix(in srgb,var(--glass-hi) 76%,transparent);
+ backdrop-filter:blur(26px) saturate(1.9);-webkit-backdrop-filter:blur(26px) saturate(1.9);
+ border-bottom-color:color-mix(in srgb,var(--ink) 9%,transparent);
+ box-shadow:0 12px 32px -22px rgba(0,0,0,.28);
 }
 .ghd-in{display:flex;align-items:center;justify-content:space-between;gap:12px;animation:up .6s var(--ease) both}
 .brand{display:flex;align-items:center;gap:11px;min-width:0;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;transition:transform .25s var(--spring)}.brand:active{transform:scale(.96)}.brand:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 50%,transparent);outline-offset:4px;border-radius:16px}
-.mark{position:relative;flex:0 0 auto;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;box-shadow:0 10px 26px -8px color-mix(in srgb,var(--accent) 75%,transparent),0 1.5px 0 rgba(255,255,255,.55) inset}
-.mark::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.45),transparent 52%);pointer-events:none}
-h1{font-family:var(--fd);font-size:clamp(1.12rem,4.1vw,1.62rem);margin:0;line-height:1.12;letter-spacing:-.035em;font-weight:750}
-h1 b{background:linear-gradient(95deg,var(--brand),var(--brand2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--mute);margin:1px 0 0;font-size:.82rem;font-weight:500;letter-spacing:.002em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mark{position:relative;flex:0 0 auto;width:44px;height:44px;border-radius:13px;background:linear-gradient(140deg,var(--brand),var(--brand2));display:grid;place-items:center;box-shadow:0 10px 24px -8px color-mix(in srgb,var(--brand) 65%,transparent),0 1px 0 rgba(255,255,255,.5) inset}
+.mark::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.4),transparent 52%);pointer-events:none}
+h1{font-family:var(--fd);font-size:clamp(1.14rem,4.1vw,1.62rem);margin:0;line-height:1.12;letter-spacing:-.038em;font-weight:800}
+h1 b{color:var(--brand)}
+.sub{color:var(--mute);margin:2px 0 0;font-size:.82rem;font-weight:500;letter-spacing:.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.leaving .wrap{opacity:0;transform:translateY(8px);transition:opacity .18s,transform .18s}
 
 /* iOS Dynamic Status Pill */
 .lstatus-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
 .lpill{
  position:relative;display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:4px 12px 4px 10px;
- border-radius:999px;font-family:var(--fd);font-size:.76rem;font-weight:650;letter-spacing:-.008em;color:var(--ink);
- background:var(--glass);backdrop-filter:blur(22px) saturate(1.9);-webkit-backdrop-filter:blur(22px) saturate(1.9);
- border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);
- box-shadow:0 1px 0 rgba(255,255,255,.72) inset,0 10px 24px -14px rgba(8,36,48,.32);
+ border-radius:999px;font-family:var(--fd);font-size:.76rem;font-weight:650;letter-spacing:-.005em;color:var(--ink);
+ background:var(--glass);backdrop-filter:blur(24px) saturate(1.9);-webkit-backdrop-filter:blur(24px) saturate(1.9);
+ border:0.5px solid color-mix(in srgb,var(--ink) 10%,transparent);
+ box-shadow:0 1px 0 rgba(255,255,255,.72) inset,0 10px 24px -14px rgba(0,0,0,.25);
  max-width:100%;transition:transform .28s var(--spring),background .3s,box-shadow .3s;cursor:pointer;
 }
-:root[data-theme=dark] .lpill{box-shadow:0 1px 0 rgba(255,255,255,.16) inset,0 10px 26px -12px rgba(0,0,0,.75)}
+:root[data-theme=dark] .lpill{box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 10px 26px -12px rgba(0,0,0,.85)}
 .lpill:active{transform:scale(.96)}
 .lp-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent);transition:background .3s,box-shadow .3s}
-.lpill.live .lp-dot{background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.25),0 0 10px #10b981;animation:lpulse 2.1s ease-in-out infinite}
-.lpill.edit .lp-dot{background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.25)}
-.lpill.off .lp-dot{background:#94a3b8;box-shadow:none}
+.lpill.live .lp-dot{background:var(--ios-green);box-shadow:0 0 0 4px rgba(52,199,89,.26),0 0 10px var(--ios-green);animation:lpulse 2.1s ease-in-out infinite}
+.lpill.edit .lp-dot{background:#ff9f0a;box-shadow:0 0 0 4px rgba(255,159,10,.25)}
+.lpill.off .lp-dot{background:#8e8e93;box-shadow:none}
 @keyframes lpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
 #lp-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lp-act{padding:2px 8px;border-radius:999px;font-size:.69rem;font-weight:750;background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand);flex:0 0 auto}
+.lp-act{padding:2px 8px;border-radius:999px;font-size:.69rem;font-weight:750;background:color-mix(in srgb,var(--brand) 15%,transparent);color:var(--brand);flex:0 0 auto}
 .lp-net{font-size:.72rem;color:var(--mute);font-weight:600;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 html.payview .lstatus-row{display:none}
 
@@ -175,11 +178,11 @@ button:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 50%,transp
 
 .primary{
  font-family:var(--fd);font-weight:700;letter-spacing:-.012em;position:relative;overflow:hidden;
- background:linear-gradient(135deg,var(--brand),var(--brand2),var(--accent));
+ background:linear-gradient(135deg,var(--brand),var(--brand2));
  color:#fff;border:0;
- box-shadow:0 14px 30px -12px color-mix(in srgb,var(--brand) 82%,transparent),0 1.5px 0 rgba(255,255,255,.52) inset;
+ box-shadow:0 12px 26px -10px color-mix(in srgb,var(--brand) 75%,transparent),0 1px 0 rgba(255,255,255,.45) inset;
 }
-:root[data-theme=dark] .primary{color:#041614}
+:root[data-theme=dark] .primary{color:#fff}
 :root[data-theme=dark][data-mode=cc] .primary{color:#fff}
 .primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 28%,rgba(255,255,255,.42) 50%,transparent 72%);transform:translateX(-120%);animation:shine 4s 1.2s infinite}@keyframes shine{to{transform:translateX(120%)}}
 .icon{min-height:42px;width:42px;padding:0;font-size:1.1rem;border-radius:50%}
@@ -257,12 +260,15 @@ footer .apk{font-family:var(--fd);display:inline-block;margin:10px 0 6px;padding
 .ccwarn{width:100%;margin-top:12px;padding:10px 13px;border-radius:15px;font-size:.8rem;background:color-mix(in srgb,#f59e0b 14%,var(--glass));border:1px solid color-mix(in srgb,#f59e0b 40%,transparent)}
 .hide{display:none!important}#pimg{display:none}#e-qr:empty{display:none}
 .opts{display:grid;gap:12px;margin-top:18px}
+/* BitChord IosSwitch.kt: wide capsule track, Apple green #34C759, gliding thumb */
 .tg{display:flex;align-items:center;gap:12px;margin:0;font-weight:650;font-size:.9rem;color:var(--ink);cursor:pointer}
-.tg input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:48px;height:28px;min-height:0;margin:0;padding:0;border:1px solid var(--line);border-radius:99px;background:var(--glass-well);position:relative;cursor:pointer;transition:background .3s,border-color .3s;box-shadow:0 1px 3px rgba(0,0,0,.14) inset}
-.tg input::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.28),0 1px 0 rgba(255,255,255,.9) inset;transition:transform .38s var(--spring)}
-.tg input:checked{background:linear-gradient(135deg,var(--brand),var(--accent));border-color:transparent}.tg input:checked::after{transform:translateX(20px)}
+.tg input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:58px;height:28px;min-height:0;margin:0;padding:0;border:0;border-radius:99px;background:rgba(142,142,147,.24);position:relative;cursor:pointer;transition:background .28s;box-shadow:0 1px 2px rgba(0,0,0,.12) inset}
+:root[data-theme=dark] .tg input{background:rgba(142,142,147,.36)}
+.tg input::after{content:"";position:absolute;top:2px;left:2px;width:34px;height:24px;border-radius:99px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.26);transition:transform .38s var(--spring),width .18s var(--ease)}
+.tg input:active::after{width:38px}
+.tg input:checked{background:var(--ios-green)}.tg input:checked::after{transform:translateX(20px)}
 .tg input:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 50%,transparent);outline-offset:2px}
-.tg span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hint.sm{margin:-6px 0 0 60px}
+.tg span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hint.sm{margin:-6px 0 0 70px}
 
 /* Pay view */
 html.payview .grid,html.payview #library,html.payview details,html.payview .dock{display:none!important}html:not(.payview) #pay{display:none}
@@ -284,40 +290,48 @@ html.payview .grid,html.payview #library,html.payview details,html.payview .dock
 .upd-a{display:flex;flex-direction:column;gap:6px}.upd-a button{min-height:34px;font-size:.8rem;padding:0 14px;border-radius:12px}
 #appf{margin:2px 0 6px;opacity:.9}#appf a{color:var(--brand);font-weight:700;text-decoration:none}
 
-/* iOS 26 Liquid Glass Bottom Pill Navigation Dock */
+/* BitChord GlassNavBar & GlassSelectionPill: lifted glass lens + specular 0.5px rim */
 .dock{
  position:fixed;left:50%;bottom:calc(14px + var(--sab));transform:translateX(-50%);z-index:45;
- width:min(444px,calc(100vw - 24px));padding:5px;border-radius:999px;
+ width:min(444px,calc(100vw - 38px));padding:5px;border-radius:999px;
  display:grid;grid-template-columns:1fr 1fr 1fr;
- background:color-mix(in srgb,var(--glass-hi) 84%,transparent);
- backdrop-filter:blur(34px) saturate(2.1);-webkit-backdrop-filter:blur(34px) saturate(2.1);
- border:1px solid rgba(255,255,255,.55);
- box-shadow:0 22px 48px -12px rgba(8,24,36,.38),0 1.5px 0 rgba(255,255,255,.85) inset,0 -1px 0 rgba(8,28,42,.08) inset;
+ background:rgba(250,250,250,.56);
+ backdrop-filter:blur(26px) saturate(1.9);-webkit-backdrop-filter:blur(26px) saturate(1.9);
+ border:0.5px solid rgba(255,255,255,.72);
+ box-shadow:0 20px 44px -12px rgba(0,0,0,.22),0 1px 0 rgba(255,255,255,.88) inset;
  transition:transform .32s var(--spring),opacity .22s;
 }
 :root[data-theme=dark] .dock{
- background:rgba(14,22,30,.72);border-color:rgba(255,255,255,.16);
- box-shadow:0 24px 52px -10px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.22) inset,0 -1px 0 rgba(0,0,0,.4) inset;
+ background:rgba(18,18,18,.68);border-color:rgba(255,255,255,.12);
+ box-shadow:0 24px 52px -10px rgba(0,0,0,.88),0 1px 0 rgba(255,255,255,.22) inset;
 }
 body.kb-open .dock{transform:translate(-50%,150%);opacity:0;pointer-events:none}
 .dock-ind{
  position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:999px;
- background:linear-gradient(135deg,var(--brand),var(--brand2),var(--accent));
- box-shadow:0 10px 26px -8px color-mix(in srgb,var(--brand) 82%,transparent),0 1.5px 0 rgba(255,255,255,.52) inset,0 -1px 0 rgba(0,0,0,.12) inset;
- transition:transform .48s cubic-bezier(.32,1.32,.48,1),background .35s,box-shadow .35s;pointer-events:none;
+ background:var(--dock-pill);
+ border:0.5px solid rgba(255,255,255,.5);
+ box-shadow:0 6px 18px -6px rgba(0,0,0,.18),0 1px 0 rgba(255,255,255,.65) inset;
+ transition:transform .48s cubic-bezier(.32,1.32,.48,1),background .3s;pointer-events:none;transform-origin:center;
 }
-.dock-ind::after{content:"";position:absolute;left:14%;right:14%;top:2px;height:40%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.42),transparent);pointer-events:none}
+:root[data-theme=dark] .dock-ind{border-color:rgba(255,255,255,.16);box-shadow:0 6px 18px -6px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.2) inset}
+.dock-ind.travel{animation:pilllens .46s var(--ease)}
+@keyframes pilllens{
+ 0%{scale:1 1}
+ 35%{scale:1.13 .92}
+ 72%{scale:.97 1.04}
+ 100%{scale:1 1}
+}
 .dock[data-tab=upi] .dock-ind{transform:translateX(0%)}
 .dock[data-tab=cc] .dock-ind{transform:translateX(100%)}
 .dock[data-tab=lib] .dock-ind{transform:translateX(200%)}
-.dock button{position:relative;z-index:1;min-height:48px;border:0;border-radius:999px;background:none;backdrop-filter:none;padding:4px 8px;display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--fd);font-size:clamp(.74rem,3.1vw,.86rem);font-weight:700;letter-spacing:-.01em;color:var(--mute);box-shadow:none!important;transform:none!important;transition:color .28s;white-space:nowrap}
+.dock button{position:relative;z-index:1;min-height:48px;border:0;border-radius:999px;background:none;backdrop-filter:none;padding:4px 8px;display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--fd);font-size:clamp(.74rem,3.1vw,.86rem);font-weight:700;letter-spacing:-.01em;color:color-mix(in srgb,var(--ink) 65%,transparent);box-shadow:none!important;transform:none!important;transition:color .25s;white-space:nowrap}
 .dock button:active{transform:scale(.94)!important}
 .dock button svg{width:18px;height:18px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.dock button[aria-selected=true]{color:#fff}
-:root[data-theme=dark] .dock button[aria-selected=true]{color:#041815}
-:root[data-theme=dark][data-mode=cc] .dock button[aria-selected=true]{color:#fff}
+.dock button[aria-selected=true]{color:var(--brand)}
+:root[data-theme=dark] .dock button[aria-selected=true]{color:#fff}
+:root[data-theme=dark] .dock button[aria-selected=true] svg{stroke:var(--brand)}
 .dock-cnt{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;font-size:.68rem;font-weight:800;line-height:1;background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand);transition:background .28s,color .28s}
-.dock button[aria-selected=true] .dock-cnt{background:rgba(255,255,255,.28);color:inherit}
+.dock button[aria-selected=true] .dock-cnt{background:var(--brand);color:#fff}
 
 /* QR Library */
 .lib{display:grid;gap:18px}
@@ -348,6 +362,7 @@ body.kb-open .dock{transform:translate(-50%,150%);opacity:0;pointer-events:none}
 .lib-rtools{display:flex;align-items:center;gap:5px;flex:0 0 auto}
 .lib-sw{min-height:28px;width:28px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.8);position:relative;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.18)!important}
 .lib-sw[data-d=emerald]{background:linear-gradient(135deg,#0f766e,#2dd4bf)}
+.lib-sw[data-d=bitchord]{background:linear-gradient(135deg,#0d0d0f,#fa2d48)}
 .lib-sw[data-d=crystal]{background:linear-gradient(135deg,#1d4ed8,#38bdf8,#a5f3fc)}
 .lib-sw[data-d=midnight]{background:linear-gradient(135deg,#0b1230,#d9a93c)}
 .lib-sw[data-d=tricolor]{background:linear-gradient(135deg,#ff9933,#1e3a8a,#138808)}
@@ -495,7 +510,7 @@ body.kb-open .dock{transform:translate(-50%,150%);opacity:0;pointer-events:none}
  <section class="card prev" aria-live="polite" aria-label="QR code preview">
   <div class="empty" id="empty"><svg class="ph" viewBox="0 0 120 120" aria-hidden="true"><g fill="currentColor"><path d="M10 10h32v32H10zm8 8v16h16V18zM78 10h32v32H78zm8 8v16h16V18zM10 78h32v32H10zm8 8v16h16V86z"/><rect x="52" y="12" width="9" height="9" rx="2"/><rect x="52" y="30" width="9" height="9" rx="2"/><rect x="64" y="21" width="9" height="9" rx="2"/><rect x="52" y="52" width="9" height="9" rx="2"/><rect x="78" y="52" width="9" height="9" rx="2"/><rect x="96" y="52" width="14" height="9" rx="2"/><rect x="12" y="52" width="14" height="9" rx="2"/><rect x="52" y="78" width="9" height="14" rx="2"/><rect x="78" y="78" width="14" height="9" rx="2"/><rect x="96" y="96" width="14" height="14" rx="3"/><rect x="66" y="96" width="9" height="14" rx="2"/></g></svg><b>Your premium QR card appears here</b><small>Enter the payee name and a UPI ID, or upload an existing QR.</small></div>
   <div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="QR card. Swipe, or use the left and right arrow keys, to change design."><div class="tilt" id="tilt"><button type="button" class="present-fab hide" id="b-present" aria-label="Present QR fullscreen">⛶ Present</button><canvas id="cv" class="hide" width="1080" height="1700" role="img" aria-label="Generated UPI QR code card"></canvas><div class="gloss" id="gloss"></div></div></div>
-  <div class="dnav hide" id="designs"><button type="button" id="d-prev" aria-label="Previous design">‹</button><div class="dmid"><div class="dots" role="tablist" aria-label="Card designs"><button type="button" role="tab" data-d="emerald" aria-selected="true" aria-label="Emerald Aurora"></button><button type="button" role="tab" data-d="crystal" aria-selected="false" aria-label="Crystal Glass"></button><button type="button" role="tab" data-d="midnight" aria-selected="false" aria-label="Midnight Gold"></button><button type="button" role="tab" data-d="tricolor" aria-selected="false" aria-label="Bharat Tricolor"></button></div><span id="dname" aria-live="polite">Emerald Aurora</span></div><button type="button" id="d-next" aria-label="Next design">›</button></div>
+  <div class="dnav hide" id="designs"><button type="button" id="d-prev" aria-label="Previous design">‹</button><div class="dmid"><div class="dots" role="tablist" aria-label="Card designs"><button type="button" role="tab" data-d="emerald" aria-selected="true" aria-label="Emerald Aurora"></button><button type="button" role="tab" data-d="bitchord" aria-selected="false" aria-label="BitChord Obsidian"></button><button type="button" role="tab" data-d="crystal" aria-selected="false" aria-label="Crystal Glass"></button><button type="button" role="tab" data-d="midnight" aria-selected="false" aria-label="Midnight Gold"></button><button type="button" role="tab" data-d="tricolor" aria-selected="false" aria-label="Bharat Tricolor"></button></div><span id="dname" aria-live="polite">Emerald Aurora</span></div><button type="button" id="d-next" aria-label="Next design">›</button></div>
   <div class="swh hide" id="swh">⟵ Swipe the card to change design ⟶</div>
   <div class="ccwarn hide" id="ccwarn">🛡️ This QR contains your card-linked UPI ID. Share it only with people you trust.</div>
   <div class="linkbox hide" id="lb"><div class="uri" id="uri"></div><button class="copy" id="b-copy" type="button">📋 Copy</button></div>
@@ -550,7 +565,7 @@ body.kb-open .dock{transform:translate(-50%,150%);opacity:0;pointer-events:none}
 </section>
 
 <details id="how-details"><summary>How it works &amp; privacy</summary><p><b>Credit Card QR:</b> several banks give every credit card a UPI address (Axis, ICICI, SBI Card, IDFC FIRST, AU, American Express). Pick your bank, enter the details it needs, and the QR lets anyone pay your card bill from a UPI app. Formats come from the banks and cardholder communities and can change, so always send a small test payment first. Card numbers are used only on your device and are never saved.</p><p>The QR encodes a standard UPI payment link (upi://pay) with your payee address, name, optional amount and note. Anyone can scan it with Google Pay, PhonePe, Paytm, BHIM, WhatsApp or any bank UPI app. Everything is generated locally in your browser – no server, no tracking, no signup. Always scan and verify the payee name shown by your UPI app before paying.</p></details>
-<footer><div class="ver" id="ver">Dynamic UPI QR Code · v6.1</div><div class="hide" id="appf"><span>Works online &amp; offline</span> · <a href="#" id="chk">Check for updates</a></div><a class="apk hide" id="apk" href="downloads/Dynamic-UPI-QR-Code-latest.apk" download>📱 Get the Android app</a><div>© 2026 Rana. All rights reserved.</div><div class="dis">Independent tool – not affiliated with NPCI, BHIM, or any bank or payment app.</div></footer>
+<footer><div class="ver" id="ver">Dynamic UPI QR Code · v6.2</div><div class="hide" id="appf"><span>Works online &amp; offline</span> · <a href="#" id="chk">Check for updates</a></div><a class="apk hide" id="apk" href="downloads/Dynamic-UPI-QR-Code-latest.apk" download>📱 Get the Android app</a><div>© 2026 Rana. All rights reserved.</div><div class="dis">Independent tool – not affiliated with NPCI, BHIM, or any bank or payment app.</div></footer>
 </div>
 
 <nav class="dock" id="dock" data-tab="upi" role="tablist" aria-label="Main navigation">
@@ -568,6 +583,7 @@ body.kb-open .dock{transform:translate(-50%,150%);opacity:0;pointer-events:none}
    <div class="mhint-scan">💡 Ready to scan · tap Quick amount below to adjust</div>
    <div class="mthemes" id="qm-themes" role="tablist" aria-label="Preview card design">
     <button type="button" role="tab" data-d="emerald" aria-selected="true">Emerald</button>
+    <button type="button" role="tab" data-d="bitchord" aria-selected="false">Obsidian</button>
     <button type="button" role="tab" data-d="crystal" aria-selected="false">Crystal</button>
     <button type="button" role="tab" data-d="midnight" aria-selected="false">Midnight</button>
     <button type="button" role="tab" data-d="tricolor" aria-selected="false">Tricolor</button>
@@ -604,7 +620,7 @@ body.kb-open .dock{transform:translate(-50%,150%);opacity:0;pointer-events:none}
    <div><label for="sm-tag">Category tag (optional)</label><input id="sm-tag" maxlength="20" placeholder="e.g. Business, Rent, Bills">
     <div class="tagrow" id="sm-tags"><button type="button" data-t="">None</button><button type="button" data-t="Business">Business</button><button type="button" data-t="Personal">Personal</button><button type="button" data-t="Bills">Bills</button><button type="button" data-t="Rent">Rent</button><button type="button" data-t="Family">Family</button></div>
    </div>
-   <div><label>Card theme</label><div class="mthemes" id="sm-themes"><button type="button" data-d="emerald" aria-selected="true">Emerald</button><button type="button" data-d="crystal" aria-selected="false">Crystal</button><button type="button" data-d="midnight" aria-selected="false">Midnight</button><button type="button" data-d="tricolor" aria-selected="false">Tricolor</button></div></div>
+   <div><label>Card theme</label><div class="mthemes" id="sm-themes"><button type="button" data-d="emerald" aria-selected="true">Emerald</button><button type="button" data-d="bitchord" aria-selected="false">Obsidian</button><button type="button" data-d="crystal" aria-selected="false">Crystal</button><button type="button" data-d="midnight" aria-selected="false">Midnight</button><button type="button" data-d="tricolor" aria-selected="false">Tricolor</button></div></div>
    <label class="tg"><input type="checkbox" id="sm-show" checked><span>Show UPI ID on card image</span></label>
    <label class="tg"><input type="checkbox" id="sm-fav"><span>Pin to top of Library (★)</span></label>
    <div class="sform-btns"><button type="button" id="sm-edit">✏️ Open in Editor</button><button type="button" class="primary" id="sm-save">⭐ Save to Library</button></div>
@@ -643,7 +659,7 @@ body.kb-open .dock{transform:translate(-50%,150%);opacity:0;pointer-events:none}
 <script>
 (()=>{
 "use strict";
-const APP=window.AndroidApp||null,VER="6.1";
+const APP=window.AndroidApp||null,VER="6.2";
 const $=id=>document.getElementById(id),KEY="dupi.v1",TKEY="dupi.theme",SK="dupi.saved";
 const el=Object.fromEntries(["name","type","vpa","mob","hnd","acc","ifsc","aad","amt","note","ccnum","ccmob","cc4","rem"].map(k=>[k,$(k)]));
 const btn=["jpg","svg","open","share","print","copy","save","save-new","plink"].map(k=>$("b-"+k));
@@ -696,6 +712,7 @@ function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);
 const FI="Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",FD="Sora,Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",FF=FI;
 const THEMES={
  emerald:{bg:["#042f2e","#0f766e","#2dd4bf"],deco:"rgba(255,255,255,.07)",card:["#ffffff","#ffffff"],ttl:["#0f766e","#6366f1"],sub:"#64748b",pill:["#ecfdf5","#99f6e4","#064e3b"],frame:["#14b8a6","#6366f1","#0f766e"],amt:["#0f766e","#14b8a6","#ffffff"],vpa:"#334155",note:"#64748b",div:"#e2e8f0",lbl:"#94a3b8",foot:"#64748b",strip:0,orn:""},
+ bitchord:{bg:["#000000","#14080e","#2d0a16"],deco:"rgba(250,45,72,.12)",card:["#0d0d0f","#1c1c1e"],ttl:["#ffffff","#fa2d48"],sub:"#8e8e93",pill:["#1c1c1e","#fa2d48","#ffffff"],frame:["#fa2d48","#ff4f67","#fa2d48"],amt:["#fa2d48","#ff375f","#ffffff"],vpa:"#f2f2f7",note:"#8e8e93",div:"#2c2c2e",lbl:"#8e8e93",foot:"#8e8e93",strip:1,orn:"bitchord"},
  crystal:{bg:["#0b1f48","#1d4ed8","#38bdf8"],deco:"rgba(255,255,255,.11)",card:["#f9fcff","#edf6ff"],ttl:["#1d4ed8","#0284c7"],sub:"#475569",pill:["#e0f2fe","#7dd3fc","#0c4a6e"],frame:["#38bdf8","#6366f1","#0284c7"],amt:["#1d4ed8","#0ea5e9","#ffffff"],vpa:"#1e293b",note:"#475569",div:"#cbd5e1",lbl:"#64748b",foot:"#475569",strip:0,orn:"glass"},
  midnight:{bg:["#02040d","#0b1230","#1b1650"],deco:"rgba(217,169,60,.09)",card:["#0a1129","#141d47"],ttl:["#f9e7a8","#d9a93c"],sub:"#9aa7c7",pill:["#141d44","#d9a93c","#f9e7a8"],frame:["#f9e7a8","#b8862b","#f9e7a8"],amt:["#f9e7a8","#d9a93c","#2a1c00"],vpa:"#eef1fb",note:"#9aa7c7",div:"#2b3568",lbl:"#d1b86a",foot:"#8f9cc0",strip:1,orn:"gold"},
  tricolor:{bg:["#0a1a4f","#1e3a8a","#3b5bdb"],deco:"rgba(255,255,255,.07)",card:["#ffffff","#fffaf3"],ttl:["#ff7a00","#138808"],sub:"#475569",pill:["#fff4e5","#ffb366","#7a3d00"],frame:["#ff9933","#1e3a8a","#138808"],amt:["#1e3a8a","#3b5bdb","#ffffff"],vpa:"#0f172a",note:"#475569",div:"#e2e8f0",lbl:"#94a3b8",foot:"#475569",strip:0,orn:"tri"}};
@@ -711,6 +728,7 @@ function renderCardToCanvas(c,q,r,cardDesign){
  x.save();x.shadowColor="rgba(0,0,0,.4)";x.shadowBlur=60;x.shadowOffsetY=24;x.fillStyle=lg(0,48,0,1652,T.card);rr(x,48,48,984,1604,64);x.fill();x.restore();
  if(T.orn=="tri"){x.save();rr(x,48,48,984,1604,64);x.clip();x.fillStyle="#ff9933";x.fillRect(48,48,984,18);x.fillStyle="#138808";x.fillRect(48,1634,984,18);x.restore()}
  if(T.orn=="gold"){x.strokeStyle=lg(0,0,W,H,["#f9e7a8","#b8862b","#f9e7a8"]);x.lineWidth=3;rr(x,62,62,956,1580,52);x.stroke()}
+ if(T.orn=="bitchord"){x.strokeStyle=lg(0,0,W,H,["rgba(255,255,255,.32)","rgba(250,45,72,.55)","rgba(255,255,255,.16)"]);x.lineWidth=3;rr(x,56,56,968,1588,58);x.stroke()}
  if(T.orn=="glass"){x.strokeStyle=lg(0,0,W,H,["rgba(255,255,255,.95)","rgba(56,189,248,.55)","rgba(99,102,241,.5)"]);x.lineWidth=4;rr(x,54,54,972,1592,60);x.stroke()}
  const fit=(t,max,w,wt,f)=>{let s=max;do{x.font=wt+" "+s+"px "+(f||FF);s-=2}while(x.measureText(t).width>w&&s>22);return t};
  x.fillStyle=lg(0,0,W,0,T.ttl);x.font="800 80px "+FD;x.fillText(r.cc?"💳 Pay Card Bill":"💸 Scan & Pay",W/2,185);
@@ -937,6 +955,7 @@ function setTab(tab,opts){
  $("library").classList.toggle("hide",tab!=="lib");
  $("how-details").classList.toggle("hide",tab==="lib");
  dock.dataset.tab=tab;
+ if(prev!==tab){const ind=dock.querySelector(".dock-ind");if(ind){ind.classList.remove("travel");void ind.offsetWidth;ind.classList.add("travel")}}
  dock.querySelectorAll("button[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===tab)));
  if(!opts.silent&&prev!==tab){buzz();playSound("tick")}
  layout();
@@ -1033,7 +1052,7 @@ async function doPaste(k){ac();
 document.querySelectorAll(".pst").forEach(b=>b.addEventListener("click",()=>doPaste(b.dataset.for)));
 
 /* ---------- Card designs, gestures, chips, clear ---------- */
-const ORDER=["emerald","crystal","midnight","tricolor"],DN={emerald:"Emerald Aurora",crystal:"Crystal Glass",midnight:"Midnight Gold",tricolor:"Bharat Tricolor"};let SW=store.get("dupi.sw")==="1";
+const ORDER=["emerald","bitchord","crystal","midnight","tricolor"],DN={emerald:"Emerald Aurora",bitchord:"BitChord Obsidian",crystal:"Crystal Glass",midnight:"Midnight Gold",tricolor:"Bharat Tricolor"};let SW=store.get("dupi.sw")==="1";
 function syncDesign(){document.querySelectorAll(".dots button").forEach(b=>b.setAttribute("aria-selected",b.dataset.d==design?"true":"false"));$("dname").textContent=mode==="cc"&&design==="emerald"?"Sapphire Aurora":DN[design]}
 function setDesign(d,dir){if(d===design||!THEMES[d])return;const c=$("cv");design=d;store.set("dupi.design",design);syncDesign();buzz();
  if(!SW){SW=true;store.set("dupi.sw","1");$("swh").classList.add("gone")}
@@ -1329,7 +1348,7 @@ function drawMiniQr(canvas,s){
   const q=qrOf(uriOf(r),"L"),n=q.getModuleCount(),W=canvas.width,x=canvas.getContext("2d");
   x.fillStyle="#fff";x.fillRect(0,0,W,W);
   const pad=6,cell=Math.max(1,Math.floor((W-pad*2)/n)),qs=cell*n,o=Math.floor((W-qs)/2);
-  x.fillStyle=s.d==="midnight"?"#0b1230":s.d==="crystal"?"#1e3a8a":s.d==="tricolor"?"#0f172a":"#042f2e";
+  x.fillStyle=s.d==="midnight"?"#0b1230":s.d==="bitchord"?"#1c1c1e":s.d==="crystal"?"#1e3a8a":s.d==="tricolor"?"#0f172a":"#042f2e";
   for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect(o+j*cell,o+i*cell,cell,cell);
  }catch{}
 }
@@ -1719,8 +1738,8 @@ if(APP){$("appf").classList.remove("hide");try{$("ver").textContent="Dynamic UPI
 
 const th=$("theme"),root=document.documentElement;
 function syncSystemBars(){
- const dark=root.dataset.theme==="dark",cc=document.documentElement.dataset.mode==="cc";
- const status=dark?"#050b10":cc?"#f0ebfc":"#eaf2f7",nav=dark?"#050b10":"#eaf2f7";
+ const dark=root.dataset.theme==="dark";
+ const status=dark?"#000000":"#ffffff",nav=dark?"#000000":"#ffffff";
  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=status;
  if(APP&&APP.setThemeColor){try{APP.setThemeColor(status,nav,dark)}catch{}}
 }
