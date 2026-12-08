@@ -1,14 +1,14 @@
 {
-  "versionName": "5.5",
-  "versionCode": 55,
-  "url": "https://therjmali.github.io/dynamic-upi-qr-code/downloads/Dynamic-UPI-QR-Code-v5.5.apk",
-  "sha256": "5db3cb7794a139de1ee4d247681a716dece2fd07a51ed08ed6789ab11f77a7d4",
-  "size": 472966,
+  "versionName": "6.0",
+  "versionCode": 60,
+  "url": "https://therjmali.github.io/dynamic-upi-qr-code/downloads/Dynamic-UPI-QR-Code-v6.0.apk",
+  "sha256": "e7340da424bcb1009769a70c9dc57267548cd784cb81484000feaf34ac570a50",
+  "size": 489350,
   "minAndroid": 10,
   "notes": [
-    "Fixes the startup crash on Android 14 and newer",
-    "Safer start-up with on-screen crash details",
-    "Share a QR from Gallery, in-app updates, online and offline"
+    "Bottom pills: UPI, Credit Card & Library",
+    "Full QR Library: direct share, JPG/SVG download & edit",
+    "New signing key: uninstall v5.5 before installing v6.0"
   ],
-  "published": "2026-10-27"
+  "published": "2026-12-08"
 }

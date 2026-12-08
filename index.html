@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <script>try{if(window.AndroidApp){var vm=document.querySelector('meta[name="viewport"]');if(vm)vm.setAttribute("content","width=device-width,initial-scale=.88,minimum-scale=.88,viewport-fit=cover")}}catch(e){}</script>
-<script>try{var s=location.search;if(/[?&]pa=/.test(s)&&!/[?&]edit=/.test(s))document.documentElement.classList.add("payview");if(localStorage.getItem("dupi.mode")==="cc")document.documentElement.dataset.mode="cc"}catch(e){}</script>
+<script>try{var s=location.search,q=new URLSearchParams(s);if(/[?&]pa=/.test(s)&&!/[?&]edit=/.test(s))document.documentElement.classList.add("payview");var m=q.get("tab")||localStorage.getItem("dupi.mode");if(m==="cc")document.documentElement.dataset.mode="cc"}catch(e){}</script>
 <title>Dynamic UPI QR Code Generator – Free, Private, No Signup</title>
 <meta name="description" content="Create dynamic UPI QR codes with a pre-filled amount and note. Works with Google Pay, PhonePe, Paytm, BHIM and all UPI apps. Runs entirely in your browser.">
 <meta name="theme-color" content="#0f766e">
@@ -14,75 +14,85 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="application-name" content="Dynamic UPI QR Code"><meta name="version" content="5.5">
+<meta name="application-name" content="Dynamic UPI QR Code"><meta name="version" content="6.0">
 <style>@font-face{font-family:"Sora";font-style:normal;font-display:swap;font-weight:100 800;src:url(fonts/sora-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Inter";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Inter";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-rupee.woff2) format("woff2");unicode-range:U+20B9}
 :root{--fd:"Sora","Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif;--fb:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif}
 
-:root{--bg:#f4f7fb;--ink:#0c1a1f;--mute:#5c6f78;--line:rgba(12,40,50,.11);--card:rgba(255,255,255,.94);--solid:#fff;--field:#f3f6f9;--brand:#0f766e;--brand2:#14b8a6;--accent:#6366f1;--brand-ink:#fff;--err:#c0332a;--shadow:0 1px 0 rgba(255,255,255,.95) inset,0 30px 60px -34px rgba(14,70,80,.5),0 0 0 1px rgba(255,255,255,.65);--ease:cubic-bezier(.22,1,.36,1)}
-:root[data-theme=dark]{--bg:#070d12;--ink:#e9f3f1;--mute:#8fa5ad;--line:rgba(255,255,255,.1);--card:rgba(16,26,31,.94);--solid:#101c22;--field:#0b1519;--brand:#2dd4bf;--brand2:#14b8a6;--accent:#818cf8;--brand-ink:#032019;--err:#f97066;--shadow:0 1px 0 rgba(255,255,255,.06) inset,0 30px 60px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.05)}
+:root{--bg:#f4f7fb;--ink:#0c1a1f;--mute:#5c6f78;--line:rgba(12,40,50,.11);--card:rgba(255,255,255,.94);--solid:#fff;--field:#f3f6f9;--brand:#0f766e;--brand2:#14b8a6;--accent:#6366f1;--brand-ink:#fff;--err:#c0332a;--shadow:0 1px 0 rgba(255,255,255,.95) inset,0 30px 60px -34px rgba(14,70,80,.5),0 0 0 1px rgba(255,255,255,.65);--ease:cubic-bezier(.22,1,.36,1);--fade:rgba(255,255,255,.92);--glow1:rgba(20,184,166,.2);--glow2:rgba(99,102,241,.17)}
+:root[data-theme=dark]{--bg:#070d12;--ink:#e9f3f1;--mute:#8fa5ad;--line:rgba(255,255,255,.1);--card:rgba(16,26,31,.94);--solid:#101c22;--field:#0b1519;--brand:#2dd4bf;--brand2:#14b8a6;--accent:#818cf8;--brand-ink:#032019;--err:#f97066;--shadow:0 1px 0 rgba(255,255,255,.06) inset,0 30px 60px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.05);--fade:rgba(16,26,31,.92);--glow1:rgba(45,212,191,.12);--glow2:rgba(129,140,248,.12)}
+html[data-mode=cc]{--brand:#5b3fd6;--brand2:#8b5cf6;--accent:#ec4899;--glow1:rgba(139,92,246,.26);--glow2:rgba(236,72,153,.16)}
+:root[data-theme=dark][data-mode=cc]{--brand:#a78bfa;--brand2:#8b5cf6;--accent:#f472b6;--brand-ink:#14072f;--glow1:rgba(139,92,246,.2);--glow2:rgba(244,114,182,.12)}
+
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;font:16px/1.55 var(--fb);font-feature-settings:"calt","kern";color:var(--ink);background:var(--bg);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-x:hidden;transition:background-color .4s,color .4s;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 6% -8%,var(--glow1),transparent 62%),radial-gradient(820px 520px at 100% 0,var(--glow2),transparent 60%)}
-.wrap{max-width:1060px;margin:0 auto;padding:18px 16px 44px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;animation:up .7s var(--ease) both}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}.mark{flex:0 0 auto;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(99,102,241,.7),0 1px 0 rgba(255,255,255,.35) inset}
-h1{font-size:clamp(1.25rem,4.6vw,1.85rem);margin:0;line-height:1.12;letter-spacing:-.025em;font-weight:800}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 16px calc(112px + env(safe-area-inset-bottom))}
+html.payview .wrap{padding-bottom:36px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;animation:up .7s var(--ease) both}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;transition:transform .25s var(--ease)}.brand:active{transform:scale(.97)}.brand:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 50%,transparent);outline-offset:4px;border-radius:14px}
+.mark{flex:0 0 auto;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(99,102,241,.7),0 1px 0 rgba(255,255,255,.35) inset}
+h1{font-family:var(--fd);font-size:clamp(1.18rem,4.3vw,1.7rem);margin:0;line-height:1.12;letter-spacing:-.035em;font-weight:700}
 h1 b{background:linear-gradient(90deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--mute);margin:2px 0 0;font-size:.9rem}
-.trust{display:flex;gap:6px;flex-wrap:nowrap;margin:16px 0 18px;animation:up .8s .08s var(--ease) both}.trust span{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(.62rem,2.9vw,.76rem);font-weight:650;color:var(--mute);padding:7px 4px;border-radius:999px;background:var(--card);border:1px solid var(--line);}
+.sub{color:var(--mute);margin:2px 0 0;font-size:.9rem;font-weight:450;letter-spacing:.002em}
+body.leaving .wrap{opacity:0;transform:translateY(8px);transition:opacity .18s,transform .18s}
+
 .grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:22px;align-items:start}.grid>*{min-width:0}@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 .card{position:relative;overflow:hidden;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow);animation:up .75s var(--ease) both}.grid .card:nth-child(2){animation-delay:.12s}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--brand),var(--accent))}
 @media(min-width:861px){.prev{position:sticky;top:16px}}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.sec{display:flex;align-items:center;gap:10px;margin:24px 0 12px;font-size:.74rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--mute)}.sec:first-child{margin-top:0}
+.sec{display:flex;align-items:center;gap:10px;margin:24px 0 12px;font-family:var(--fd);font-size:.67rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mute)}.sec:first-child{margin-top:0}
 .sec span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;letter-spacing:0;color:#fff;background:linear-gradient(135deg,var(--brand),var(--accent))}.sec::after{content:"";flex:1;height:1px;background:var(--line)}
-label{display:block;font-weight:650;font-size:.88rem;margin:14px 0 6px}.sec+label{margin-top:0}
+label{display:block;font-weight:600;letter-spacing:.004em;font-size:.88rem;margin:14px 0 6px}.sec+label{margin-top:0}
 input,select{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1.5px solid transparent;border-radius:16px;padding:12px 15px;min-height:52px;box-shadow:0 0 0 1px var(--line) inset;transition:border-color .2s,box-shadow .25s,background .2s}
 input::placeholder{color:color-mix(in srgb,var(--mute) 70%,transparent)}
 input:focus,select:focus{outline:0;background:var(--solid);border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 20%,transparent)}
 input[aria-invalid=true]{border-color:var(--err)}
 .hint{font-size:.8rem;color:var(--mute);margin-top:4px}.msg{font-size:.82rem;color:var(--err);min-height:1.1em;margin-top:4px}
 .row{display:flex;gap:10px}.row>*{flex:1}
-.amt{position:relative}.amt span{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--brand);font-weight:800;font-size:1.15rem}.amt input{padding-left:36px;font-size:1.15rem;font-weight:700}
+.amt{position:relative}.amt span{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--brand);font-weight:800;font-size:1.15rem}.amt input{padding-left:36px;font-family:var(--fd);font-size:1.05rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.amt input::placeholder{font-family:var(--fb);font-size:.92rem;font-weight:500}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:16px;font-size:.84rem;color:var(--mute)}.chk input{width:20px;min-height:20px;margin:2px 0 0;accent-color:var(--brand);box-shadow:none}
 button{font:inherit;font-weight:650;min-height:50px;border-radius:16px;border:1.5px solid var(--line);background:var(--solid);color:var(--ink);cursor:pointer;padding:0 12px;transition:transform .25s var(--ease),box-shadow .25s,filter .2s,opacity .2s,background .2s;-webkit-tap-highlight-color:transparent}
 button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 26px -14px color-mix(in srgb,var(--brand) 60%,transparent)}button:active:not(:disabled){transform:scale(.96)}
 button:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 50%,transparent);outline-offset:2px}button:disabled{opacity:.38;cursor:not-allowed}
-.primary{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--brand-ink);border:0;box-shadow:0 14px 28px -14px color-mix(in srgb,var(--brand) 80%,transparent),0 1px 0 rgba(255,255,255,.35) inset}
+.primary{font-family:var(--fd);font-weight:700;letter-spacing:-.012em;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--brand-ink);border:0;box-shadow:0 14px 28px -14px color-mix(in srgb,var(--brand) 80%,transparent),0 1px 0 rgba(255,255,255,.35) inset}
 .primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.8s 1.2s infinite}@keyframes shine{to{transform:translateX(120%)}}
 .icon{min-height:44px;width:46px;padding:0;font-size:1.15rem;border-radius:50%}
-.pill{min-height:44px;border-radius:999px;font-size:.84rem;padding:0 15px;background:linear-gradient(110deg,var(--brand),var(--brand2));color:var(--brand-ink);border:0;animation:up .6s var(--ease) both}
+.pill{font-family:var(--fd);min-height:42px;border-radius:999px;font-size:.84rem;padding:0 15px;background:linear-gradient(110deg,var(--brand),var(--brand2));color:var(--brand-ink);border:0;animation:up .6s var(--ease) both}
 .hbtns{display:flex;gap:8px;align-items:center}
 .lrow{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap;margin:0 0 8px}.lrow label{margin:0}
-.ea{position:relative;min-height:38px;padding:0 15px 0 11px;border-radius:999px;border:0;color:#fff;font-size:.84rem;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(110deg,var(--accent),var(--brand));box-shadow:0 10px 22px -10px #6366f1}
+.ea{font-family:var(--fd);position:relative;min-height:38px;padding:0 15px 0 11px;border-radius:999px;border:0;color:#fff;font-size:.84rem;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(110deg,var(--accent),var(--brand));box-shadow:0 10px 22px -10px #6366f1}
 .ea i{font-style:normal;display:inline-block;animation:bob 2.2s ease-in-out infinite}
 .ea::before{content:"";position:absolute;inset:-4px;border-radius:inherit;border:2px solid #6366f1;opacity:0;animation:ping 2.4s ease-out infinite;pointer-events:none}
-@keyframes slide{to{background-position:-220% 0}}@keyframes ping{0%{opacity:.7;transform:scale(.94)}100%{opacity:0;transform:scale(1.16)}}@keyframes bob{50%{transform:translateY(-4px)}}@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ping{0%{opacity:.7;transform:scale(.94)}100%{opacity:0;transform:scale(1.16)}}@keyframes bob{50%{transform:translateY(-4px)}}@keyframes spin{to{transform:rotate(360deg)}}
 .ea.busy{pointer-events:none;opacity:.9}.ea.busy i{animation:spin 1s linear infinite}.card.drag{outline:3px dashed var(--brand);outline-offset:-8px}
 .inp{position:relative;flex:1;min-width:0}.inp input{padding-right:56px}
 .pst{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:40px;width:42px;padding:0;border-radius:12px;font-size:1.05rem;border:0;background:color-mix(in srgb,var(--brand) 14%,transparent)}
 .pst:hover:not(:disabled){transform:translateY(-50%) scale(1.1);box-shadow:none}.pst:active:not(:disabled){transform:translateY(-50%) scale(.9)}
-.chips{display:flex;gap:8px;margin-top:10px}.chip{flex:1;min-height:40px;padding:0 6px;border-radius:12px;font-size:.88rem;font-weight:750;background:var(--field);border:1.5px solid var(--line)}
+.chips{display:flex;gap:8px;margin-top:10px}.chip{font-family:var(--fd);flex:1;min-height:40px;padding:0 6px;border-radius:12px;font-size:.84rem;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;background:var(--field);border:1.5px solid var(--line)}
 .chip.on{background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--brand-ink);border-color:transparent}
 .foot2{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:18px}.foot2 .chk{margin-top:0;flex:1 1 230px}
-.ghost{min-height:44px;font-size:.88rem;white-space:nowrap;padding:0 15px}
-.qrsum{margin-top:12px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,#16a34a 12%,var(--solid));border:1px solid color-mix(in srgb,#16a34a 40%,var(--line));font-size:.88rem;animation:okpop .7s var(--ease) both}@keyframes okpop{0%{opacity:0;transform:scale(.9) translateY(10px);box-shadow:0 0 0 0 rgba(22,163,74,.55)}60%{box-shadow:0 0 0 14px rgba(22,163,74,0)}100%{opacity:1;transform:none}}.qrsum b{display:block;margin-bottom:2px}.qrsum button{min-height:auto;border:0;background:none;color:var(--brand);padding:4px 0 0;text-decoration:underline;font-weight:650;box-shadow:none!important}.qrsum.warn{background:color-mix(in srgb,#f59e0b 14%,var(--solid));border-color:color-mix(in srgb,#f59e0b 45%,var(--line))}
+.ghost{font-family:var(--fd);min-height:44px;font-size:.88rem;white-space:nowrap;padding:0 15px}
+.qrsum{margin-top:12px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,#16a34a 12%,var(--solid));border:1px solid color-mix(in srgb,#16a34a 40%,var(--line));font-size:.88rem;animation:okpop .7s var(--ease) both}@keyframes okpop{0%{opacity:0;transform:scale(.9) translateY(10px);box-shadow:0 0 0 0 rgba(22,163,74,.55)}60%{box-shadow:0 0 0 14px rgba(22,163,74,0)}100%{opacity:1;transform:none}}.qrsum b{display:block;margin-bottom:2px}.qrsum-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}.qrsum button{min-height:auto;border:0;background:none;color:var(--brand);padding:2px 0;text-decoration:underline;font-weight:650;box-shadow:none!important}.qrsum.warn{background:color-mix(in srgb,#f59e0b 14%,var(--solid));border-color:color-mix(in srgb,#f59e0b 45%,var(--line))}
+.editbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px;padding:10px 13px;border-radius:16px;background:color-mix(in srgb,var(--brand) 11%,var(--solid));border:1px solid color-mix(in srgb,var(--brand) 36%,var(--line));font-size:.82rem;animation:up .35s var(--ease) both}
+.editbar b{font-family:var(--fd);display:inline-flex;align-items:center;gap:6px}.editbar-acts{display:flex;gap:6px;flex-wrap:wrap}.editbar button{min-height:32px;padding:0 11px;border-radius:10px;font-size:.78rem}
+
 .prev{display:flex;flex-direction:column;align-items:center}
 .stage{position:relative;width:100%;display:flex;justify-content:center;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:0;padding:6px 0 2px}.stage:active{cursor:grabbing}
 .stage:focus-visible #cv{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:4px}
-.tilt{position:relative;display:inline-block;max-width:100%;width:100%;max-width:380px;transition:transform .35s var(--ease)}
+.tilt{position:relative;display:inline-block;width:100%;max-width:380px;transition:transform .35s var(--ease)}
 #cv{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 38px 70px -30px rgba(10,25,40,.55),0 0 0 1px rgba(255,255,255,.08);background:#fff;-webkit-user-drag:none;touch-action:pan-y}
 #cv.pop{animation:pop .8s var(--ease) both}@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.9) rotateX(10deg)}to{opacity:1;transform:none}}
 .gloss{position:absolute;inset:0;border-radius:24px;pointer-events:none;opacity:0;transition:opacity .3s;mix-blend-mode:soft-light}
 .dnav{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;width:100%}
-.dnav>button{min-height:34px;width:34px;padding:0;border-radius:50%;font-size:1.25rem;line-height:1;font-weight:700;color:var(--mute)}
+.dnav>button{font-family:var(--fd);min-height:34px;width:34px;padding:0;border-radius:50%;font-size:1.25rem;line-height:1;font-weight:700;color:var(--mute)}
 .dmid{display:flex;flex-direction:column;align-items:center;min-width:150px}
 .dots{display:flex;gap:2px;align-items:center}.dots button{min-height:24px;width:22px;padding:0;border:0;background:none;display:grid;place-items:center;box-shadow:none!important;transform:none!important}
 .dots button::before{content:"";width:7px;height:7px;border-radius:99px;background:color-mix(in srgb,var(--mute) 45%,transparent);transition:width .35s var(--ease),background .25s}
 .dots button[aria-selected=true]::before{width:22px;background:linear-gradient(90deg,var(--brand),var(--accent))}
-#dname{font-size:.78rem;font-weight:700;color:var(--mute);letter-spacing:.02em}
+#dname{font-family:var(--fd);font-size:.78rem;font-weight:600;color:var(--mute);letter-spacing:.01em}
 .swh{margin-top:2px;font-size:.74rem;color:var(--brand);font-weight:650;animation:nudge 2.4s ease-in-out infinite;transition:opacity .5s}.swh.gone{opacity:0}@keyframes nudge{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
 .empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:34px 10px;color:var(--mute);font-size:.95rem;width:100%}.empty b{color:var(--ink);font-size:1.02rem}.empty small{font-size:.82rem}
 .ph{width:132px;height:132px;color:color-mix(in srgb,var(--brand) 55%,var(--mute));opacity:.85;margin-bottom:8px;animation:bob 3s ease-in-out infinite}
@@ -90,26 +100,25 @@ button:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 50%,transp
 .uri{flex:1;min-width:0;font:.73rem/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--mute);word-break:break-all;background:var(--field);border-radius:14px;padding:9px 12px;border:1.5px dashed var(--line);max-height:76px;overflow:auto}
 .copy{min-height:auto;flex:0 0 auto;min-width:88px;font-size:.85rem}.copy.done{background:#16a34a;color:#fff;border-color:#16a34a}
 .btns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin-top:14px}
-.btns button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.84rem;min-height:68px;line-height:1.15}.btns button i{font-style:normal;font-size:1.4rem}
-.more{margin-top:12px;font-size:.82rem;color:var(--mute)}.more button{min-height:auto;border:0;background:none;color:var(--brand);padding:4px 6px;text-decoration:underline;font-weight:650;box-shadow:none!important}
-.saved{width:100%;margin-top:14px}.saved h3{margin:0 0 8px;font-size:.86rem}.sl{display:flex;flex-wrap:wrap;gap:8px}
-.sv{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:var(--solid);overflow:hidden}.sv button{min-height:36px;border:0;border-radius:0;background:none;font-size:.8rem;padding:0 10px;box-shadow:none!important}.sv .x{padding:0 11px 0 4px;color:var(--mute)}
-#toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,24px) scale(.95);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:.92rem;font-weight:600;opacity:0;pointer-events:none;transition:.35s var(--ease);max-width:92vw;z-index:9;box-shadow:0 14px 34px rgba(0,0,0,.35)}#toast.on{opacity:1;transform:translate(-50%,0)}
+.btns button{font-family:var(--fd);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:600;font-size:.76rem;letter-spacing:-.005em;min-height:68px;line-height:1.15}.btns button i{font-style:normal;font-size:1.4rem}
+.more{margin-top:12px;font-size:.82rem;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px}.more button{min-height:auto;border:0;background:none;color:var(--brand);padding:4px 6px;text-decoration:underline;font-weight:650;box-shadow:none!important}
+.saved{width:100%;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.saved-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.saved-hd h3{margin:0;font-size:.84rem}.saved-hd button{min-height:30px;padding:0 10px;border-radius:999px;font-size:.75rem;color:var(--brand)}
+.sl{display:flex;flex-wrap:wrap;gap:8px}
+.sv{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:var(--solid);overflow:hidden}.sv button{min-height:34px;border:0;border-radius:0;background:none;font-size:.78rem;padding:0 10px;box-shadow:none!important}.sv .x{padding:0 10px 0 4px;color:var(--mute)}
+
+#toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,24px) scale(.95);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:.88rem;font-weight:600;opacity:0;pointer-events:none;transition:.35s var(--ease);max-width:92vw;z-index:80;box-shadow:0 14px 34px rgba(0,0,0,.35);display:flex;align-items:center;gap:6px;white-space:nowrap}#toast.on{opacity:1;transform:translate(-50%,0)}
 #toast button{min-height:auto;border:0;background:none;color:inherit;text-decoration:underline;padding:0 4px;box-shadow:none!important;font-weight:800}
-details{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 17px;animation:up .8s .25s var(--ease) both;}summary{cursor:pointer;font-weight:650}details p{color:var(--mute);font-size:.9rem;margin:8px 0 0}
-footer{margin-top:24px;font-size:.78rem;color:var(--mute);text-align:center}
-:root{--fade:rgba(255,255,255,.92)}:root[data-theme=dark]{--fade:rgba(16,26,31,.92)}
-.modes{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:5px;margin:16px 0 20px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);animation:up .8s .08s var(--ease) both}
-.modes::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:17px;background:linear-gradient(135deg,var(--brand),var(--accent));box-shadow:0 14px 28px -14px rgba(79,70,229,.8),0 1px 0 rgba(255,255,255,.3) inset;transition:transform .5s var(--ease)}
-.modes[data-mode=cc]::before{transform:translateX(100%)}
-.modes button{position:relative;z-index:1;min-height:54px;border:0;background:none;box-shadow:none!important;transform:none!important;display:flex;align-items:center;justify-content:center;gap:8px;font-size:clamp(.8rem,3.7vw,.98rem);white-space:nowrap;font-weight:800;color:var(--mute);transition:color .3s;border-radius:17px}
-.modes button[aria-selected=true]{color:#fff}.modes button i{font-style:normal;font-size:1.2rem}
-.swap{animation:up .5s var(--ease) both}
+html.payview #toast{bottom:calc(26px + env(safe-area-inset-bottom))}
+details{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 17px;animation:up .8s .25s var(--ease) both}summary{cursor:pointer;font-weight:650}details p{color:var(--mute);font-size:.9rem;margin:8px 0 0}
+footer{margin-top:24px;font-size:.78rem;color:var(--mute);text-align:center;line-height:1.7}footer .ver{font-family:var(--fd);font-weight:700;letter-spacing:-.01em;color:var(--ink);opacity:.8}footer .dis{opacity:.8}
+footer .apk{font-family:var(--fd);display:inline-block;margin:10px 0 6px;padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--accent));color:var(--brand-ink);font-weight:700;font-size:.86rem;text-decoration:none;box-shadow:0 12px 24px -12px color-mix(in srgb,var(--brand) 70%,transparent)}
+
+.swap{animation:up .42s var(--ease) both}
 .railw{position:relative;margin:2px 0 0;max-width:100%}
 .rail{width:100%;max-width:100%;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px 8px 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;outline:0}.rail:active{cursor:grabbing}.rail::-webkit-scrollbar{display:none}
 .bank{flex:0 0 auto;width:136px;scroll-snap-align:center;position:relative;display:flex;flex-direction:column;align-items:center;gap:9px;padding:11px 10px 10px;border-radius:20px;background:var(--solid);border:1.5px solid var(--line);min-height:auto;user-select:none;-webkit-user-select:none}
 .bank .lg{display:grid;place-items:center;width:100%;height:58px;border-radius:13px;background:#fff;padding:8px 10px;border:1px solid rgba(12,40,50,.07)}.bank .lg img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
-.bank .bn{font-size:.78rem;font-weight:750;color:var(--mute);white-space:nowrap}
+.bank .bn{font-family:var(--fd);font-size:.78rem;font-weight:650;color:var(--mute);white-space:nowrap}
 .bank u{position:absolute;top:-7px;right:-7px;width:25px;height:25px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;display:grid;place-items:center;font-size:.8rem;text-decoration:none;transform:scale(0);transition:transform .4s var(--ease);box-shadow:0 6px 14px -4px rgba(79,70,229,.7)}
 .bank[aria-checked=true]{border-color:transparent;box-shadow:0 0 0 2.5px var(--brand),0 10px 18px -12px color-mix(in srgb,var(--brand) 80%,transparent);transform:translateY(-3px)}.bank[aria-checked=true] u{transform:scale(1)}.bank[aria-checked=true] .bn{color:var(--ink)}
 .fadeL,.fadeR{position:absolute;top:0;bottom:0;width:38px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:2}.fadeL{left:0;background:linear-gradient(90deg,var(--fade),transparent)}.fadeR{right:0;background:linear-gradient(270deg,var(--fade),transparent)}
@@ -120,20 +129,7 @@ footer{margin-top:24px;font-size:.78rem;color:var(--mute);text-align:center}
 .msg.warnmsg{color:#b45309}:root[data-theme=dark] .msg.warnmsg{color:#fbbf24}
 .ccwarn{width:100%;margin-top:12px;padding:10px 13px;border-radius:14px;font-size:.8rem;background:color-mix(in srgb,#f59e0b 13%,var(--solid));border:1px solid color-mix(in srgb,#f59e0b 40%,var(--line))}
 .hide{display:none!important}#pimg{display:none}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{body::before{display:none}body>*:not(#pimg){display:none!important}#pimg{display:block;margin:0 auto;max-width:100%;max-height:100vh}}
-
-.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--brand),var(--accent))}
-:root{--glow1:rgba(20,184,166,.2);--glow2:rgba(99,102,241,.17)}
-:root[data-theme=dark]{--glow1:rgba(45,212,191,.12);--glow2:rgba(129,140,248,.12)}
-html[data-mode=cc]{--brand:#5b3fd6;--brand2:#8b5cf6;--accent:#ec4899;--glow1:rgba(139,92,246,.26);--glow2:rgba(236,72,153,.16)}
-:root[data-theme=dark][data-mode=cc]{--brand:#a78bfa;--brand2:#8b5cf6;--accent:#f472b6;--brand-ink:#14072f;--glow1:rgba(139,92,246,.2);--glow2:rgba(244,114,182,.12)}
-html[data-mode=cc] .modes::before{box-shadow:0 14px 28px -14px rgba(91,63,214,.85),0 1px 0 rgba(255,255,255,.3) inset}
-
-#e-qr:empty{display:none}.amt input::placeholder{font-size:.92rem;font-weight:500}
-
-.brand{text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent;transition:transform .25s var(--ease)}.brand:active{transform:scale(.97)}.brand:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 50%,transparent);outline-offset:4px;border-radius:14px}
-body.leaving .wrap{opacity:0;transform:translateY(8px);transition:opacity .18s,transform .18s}
+#e-qr:empty{display:none}
 .opts{display:grid;gap:12px;margin-top:18px}
 .tg{display:flex;align-items:center;gap:12px;margin:0;font-weight:650;font-size:.9rem;color:var(--ink);cursor:pointer}
 .tg input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:46px;height:28px;min-height:0;margin:0;padding:0;border:0;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:background .3s;box-shadow:none}
@@ -141,11 +137,13 @@ body.leaving .wrap{opacity:0;transform:translateY(8px);transition:opacity .18s,t
 .tg input:checked{background:linear-gradient(135deg,var(--brand),var(--accent))}.tg input:checked::after{transform:translateX(18px)}
 .tg input:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 50%,transparent);outline-offset:2px;box-shadow:none}
 .tg span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hint.sm{margin:-6px 0 0 58px}
-html.payview .modes,html.payview .grid,html.payview details{display:none}html:not(.payview) #pay{display:none}
+
+/* Pay view */
+html.payview .grid,html.payview #library,html.payview details,html.payview .dock{display:none!important}html:not(.payview) #pay{display:none}
 .payc{max-width:520px;margin:18px auto 0;text-align:center}
 .pay-hd{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.pay-hd .bk{height:42px;max-width:150px;object-fit:contain;background:#fff;border-radius:12px;padding:6px 10px;border:1px solid var(--line)}
-.pay-sm{font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.pay-to{margin:2px 0 0;font-size:1.5rem;line-height:1.2;letter-spacing:-.02em}
-.pay-amt{margin:16px 0 4px;font-size:clamp(2rem,9vw,2.8rem);font-weight:850;letter-spacing:-.03em;line-height:1.15;background:linear-gradient(90deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}.pay-amt.sm{font-size:1.05rem;font-weight:700;letter-spacing:0}
+.pay-sm{font-family:var(--fd);font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.pay-to{font-family:var(--fd);margin:2px 0 0;font-size:1.5rem;font-weight:700;line-height:1.2;letter-spacing:-.03em}
+.pay-amt{font-family:var(--fd);margin:16px 0 4px;font-size:clamp(2rem,9vw,2.8rem);font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.15;background:linear-gradient(90deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}.pay-amt.sm{font-size:1.05rem;font-weight:700;letter-spacing:0}
 .pay-note{color:var(--mute);font-size:.95rem;min-height:1.2em}
 .pay-id{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:8px 8px 8px 14px;border-radius:16px;background:var(--field);border:1px solid var(--line);font:.78rem ui-monospace,Menlo,Consolas,monospace;max-width:100%}.pay-id img{height:20px}.pay-id b{font-weight:650;overflow-wrap:anywhere;text-align:left}.pay-id button{min-height:36px;width:40px;padding:0;border-radius:11px}
 .pay-go{width:100%;min-height:62px;font-size:1.12rem;margin-top:18px;border-radius:18px}.pay-st{margin-top:10px;min-height:1.4em;font-size:.85rem;color:var(--mute)}
@@ -154,25 +152,122 @@ html.payview .modes,html.payview .grid,html.payview details{display:none}html:no
 .pay-qr canvas{width:min(280px,100%);height:auto;border-radius:18px;background:#fff;box-shadow:0 20px 40px -24px rgba(10,25,40,.5)}
 .pay-ft{margin-top:18px;font-size:.88rem;color:var(--mute)}.pay-ft a{color:var(--brand);font-weight:700;text-decoration:none}
 
-h1,.sec,.pay-to,.pay-amt,.pay-sm,.primary,.modes button,.chip,.btns button,.ea,.pill,.ghost,.dnav>button,#dname,.bank .bn,footer .apk{font-family:var(--fd)}
-h1{font-weight:700;letter-spacing:-.035em;font-size:clamp(1.18rem,4.3vw,1.7rem)}
-.sub{font-weight:450;letter-spacing:.002em}
-.sec{font-weight:700;letter-spacing:.15em;font-size:.67rem}
-label{font-weight:600;letter-spacing:.004em}
-.modes button{font-weight:700;letter-spacing:-.012em}
-.primary{font-weight:700;letter-spacing:-.012em}
-.btns button{font-weight:600;font-size:.76rem;letter-spacing:-.005em}
-.amt input{font-family:var(--fd);font-weight:700;font-size:1.05rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.amt input::placeholder{font-family:var(--fb)}
-.chip{font-weight:700;font-size:.84rem;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-#dname{font-weight:600;letter-spacing:.01em}.bank .bn{font-weight:650}
-.pay-to{font-weight:700;letter-spacing:-.03em}.pay-amt{font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.pay-sm{font-weight:700}
-footer{line-height:1.7}footer .ver{font-family:var(--fd);font-weight:700;letter-spacing:-.01em;color:var(--ink);opacity:.8}footer .dis{opacity:.8}
-footer .apk{display:inline-block;margin:10px 0 6px;padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--accent));color:var(--brand-ink);font-weight:700;font-size:.86rem;text-decoration:none;box-shadow:0 12px 24px -12px color-mix(in srgb,var(--brand) 70%,transparent)}
-
-.upd{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 14%,var(--solid)),color-mix(in srgb,var(--accent) 12%,var(--solid)));border:1px solid color-mix(in srgb,var(--brand) 35%,var(--line));animation:okpop .7s var(--ease) both}
+/* Update banner */
+.upd{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 14%,var(--solid)),color-mix(in srgb,var(--accent) 12%,var(--solid)));border:1px solid color-mix(in srgb,var(--brand) 35%,var(--line));animation:okpop .7s var(--ease) both}
 .upd-i{font-size:1.5rem}.upd-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.upd-b b{font-family:var(--fd);font-size:.9rem;letter-spacing:-.01em}.upd-b small{color:var(--mute);font-size:.76rem;overflow-wrap:anywhere}
 .upd-a{display:flex;flex-direction:column;gap:6px}.upd-a button{min-height:34px;font-size:.8rem;padding:0 14px;border-radius:12px}
 #appf{margin:2px 0 6px;opacity:.9}#appf a{color:var(--brand);font-weight:700;text-decoration:none}
+
+/* Floating Bottom Pill Navigation */
+.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:45;width:min(440px,calc(100vw - 24px));padding:5px;border-radius:999px;display:grid;grid-template-columns:1fr 1fr 1fr;background:color-mix(in srgb,var(--solid) 86%,transparent);backdrop-filter:blur(22px) saturate(1.55);-webkit-backdrop-filter:blur(22px) saturate(1.55);border:1px solid color-mix(in srgb,var(--ink) 11%,transparent);box-shadow:0 20px 44px -12px rgba(8,22,30,.36),0 1px 0 rgba(255,255,255,.55) inset;transition:transform .28s var(--ease),opacity .22s}
+:root[data-theme=dark] .dock{background:rgba(14,24,30,.88);border-color:rgba(255,255,255,.12);box-shadow:0 22px 48px -10px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.08) inset}
+body.kb-open .dock{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+.dock-ind{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--accent));box-shadow:0 10px 24px -8px color-mix(in srgb,var(--brand) 78%,transparent),0 1px 0 rgba(255,255,255,.32) inset;transition:transform .46s var(--ease),background .35s,box-shadow .35s;pointer-events:none}
+.dock[data-tab=upi] .dock-ind{transform:translateX(0%)}
+.dock[data-tab=cc] .dock-ind{transform:translateX(100%)}
+.dock[data-tab=lib] .dock-ind{transform:translateX(200%)}
+.dock button{position:relative;z-index:1;min-height:48px;border:0;border-radius:999px;background:none;padding:4px 8px;display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--fd);font-size:clamp(.74rem,3.1vw,.86rem);font-weight:700;letter-spacing:-.01em;color:var(--mute);box-shadow:none!important;transform:none!important;transition:color .28s;white-space:nowrap}
+.dock button:active{transform:scale(.95)!important}
+.dock button svg{width:18px;height:18px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dock button[aria-selected=true]{color:#fff}
+:root[data-theme=dark] .dock button[aria-selected=true]{color:#061714}
+:root[data-theme=dark][data-mode=cc] .dock button[aria-selected=true]{color:#14072f}
+.dock-cnt{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;font-size:.68rem;font-weight:800;line-height:1;background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--brand);transition:background .28s,color .28s}
+.dock button[aria-selected=true] .dock-cnt{background:rgba(255,255,255,.26);color:inherit}
+
+/* QR Library View */
+.lib{display:grid;gap:18px}
+.lib-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lib-top h2{font-family:var(--fd);margin:0;font-size:1.25rem;letter-spacing:-.025em}
+.lib-sub{margin:2px 0 0;font-size:.84rem;color:var(--mute)}
+.lib-hacts{display:flex;gap:8px;flex-wrap:wrap}
+.lib-hacts button{min-height:40px;padding:0 13px;border-radius:999px;font-size:.8rem;font-family:var(--fd);display:inline-flex;align-items:center;gap:5px}
+.lib-search{position:relative;margin-top:14px}
+.lib-search input{padding:10px 42px 10px 40px;min-height:46px;border-radius:14px;font-size:.92rem}
+.lib-search::before{content:"🔍";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:.95rem;pointer-events:none;opacity:.7}
+.lib-qclr{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:34px;width:34px;padding:0;border:0;border-radius:10px;background:none;color:var(--mute);font-size:.95rem;box-shadow:none!important}
+.lib-ctrl{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+.lib-filters{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{font-family:var(--fd);min-height:34px;padding:0 12px;border-radius:999px;font-size:.77rem;font-weight:700;background:var(--field);color:var(--mute);border:1px solid var(--line)}
+.fchip[aria-pressed=true]{background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--brand-ink);border-color:transparent}
+.lib-sort{width:auto;min-width:148px;min-height:36px;padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:650}
+.lib-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.tchip{min-height:28px;padding:0 10px;border-radius:999px;font-size:.73rem;font-weight:650;background:color-mix(in srgb,var(--brand) 9%,var(--solid));color:var(--mute);border:1px solid var(--line)}.tchip[aria-pressed=true]{border-color:var(--brand);color:var(--brand);background:color-mix(in srgb,var(--brand) 16%,var(--solid))}
+
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.lib-card{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:var(--shadow);animation:up .45s var(--ease) both;transition:transform .25s var(--ease),border-color .25s}
+.lib-card.fav{border-color:color-mix(in srgb,#f59e0b 45%,var(--line))}
+.lib-card::before{content:"";position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--brand),var(--accent));opacity:.75}
+.lib-card[data-m=cc]::before{background:linear-gradient(90deg,#5b3fd6,#ec4899)}
+.lib-chd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lib-badges{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.lbadge{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-family:var(--fd);font-size:.7rem;font-weight:700;background:var(--field);border:1px solid var(--line);color:var(--ink)}
+.lbadge img{height:14px;width:auto;max-width:44px;object-fit:contain;background:#fff;border-radius:4px;padding:1px 3px}
+.ltag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font-size:.69rem;font-weight:700;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 26%,transparent);cursor:pointer;min-height:24px}
+.lib-rtools{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.lib-sw{min-height:28px;width:28px;padding:0;border-radius:50%;border:2px solid var(--line);position:relative;overflow:hidden;box-shadow:none!important}
+.lib-sw[data-d=emerald]{background:linear-gradient(135deg,#0f766e,#2dd4bf)}
+.lib-sw[data-d=midnight]{background:linear-gradient(135deg,#0b1230,#d9a93c)}
+.lib-sw[data-d=tricolor]{background:linear-gradient(135deg,#ff9933,#1e3a8a,#138808)}
+.lib-pin{min-height:30px;width:30px;padding:0;border-radius:50%;font-size:.92rem;border:1px solid var(--line);background:var(--solid);color:var(--mute)}
+.lib-pin[aria-pressed=true]{color:#eab308;border-color:color-mix(in srgb,#eab308 55%,transparent);background:color-mix(in srgb,#eab308 12%,var(--solid))}
+
+.lib-body{display:flex;gap:13px;align-items:center;min-width:0;cursor:pointer}
+.lib-qrwrap{flex:0 0 auto;width:74px;height:74px;border-radius:16px;padding:5px;background:#fff;border:2px solid color-mix(in srgb,var(--brand) 30%,var(--line));display:grid;place-items:center;box-shadow:0 8px 18px -12px rgba(0,0,0,.35);transition:transform .22s var(--ease)}
+.lib-body:hover .lib-qrwrap{transform:scale(1.04)}
+.lib-qr{width:100%;height:100%;display:block;border-radius:10px}
+.lib-lock{flex:0 0 auto;width:74px;height:74px;border-radius:16px;background:color-mix(in srgb,#f59e0b 12%,var(--field));border:1.5px dashed color-mix(in srgb,#f59e0b 45%,var(--line));display:grid;place-items:center;font-size:1.5rem;color:#d97706}
+.lib-info{flex:1;min-width:0}
+.lib-name{font-family:var(--fd);font-weight:700;font-size:1rem;line-height:1.25;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lib-vpa{margin-top:3px;font:.75rem/1.35 ui-monospace,Menlo,Consolas,monospace;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lib-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px}
+.lib-amt{font-family:var(--fd);font-size:.78rem;font-weight:800;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand);font-variant-numeric:tabular-nums}
+.lib-amt.any{background:var(--field);color:var(--mute);font-weight:650}
+.lib-note{font-size:.75rem;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px}
+.lib-uses{font-size:.7rem;color:var(--mute);opacity:.85}
+.lib-pan{font-size:.74rem;color:#b45309;margin-top:5px;font-weight:600}:root[data-theme=dark] .lib-pan{color:#fbbf24}
+
+.lib-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding-top:4px;border-top:1px solid var(--line)}
+.lib-acts button{min-height:40px;padding:0 6px;border-radius:13px;font-family:var(--fd);font-size:.74rem;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.lib-acts .la-pri{background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--brand-ink);border:0}
+.lib-empty{text-align:center;padding:42px 20px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.lib-empty .ico{font-size:2.6rem}
+.lib-empty b{font-family:var(--fd);font-size:1.08rem}
+.lib-empty small{color:var(--mute);max-width:340px;line-height:1.45}
+.lib-empty-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+
+/* Modals & Bottom Action Sheet */
+.mbg{position:fixed;inset:0;z-index:70;background:rgba(5,12,18,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;animation:fadein .2s ease both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.msheet{width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--solid);border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:0 32px 70px rgba(0,0,0,.45);animation:up .32s var(--ease) both}
+.msheet-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.msheet-hd h3{font-family:var(--fd);margin:0;font-size:1.06rem;letter-spacing:-.02em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mclose{min-height:36px;width:36px;padding:0;border-radius:50%;font-size:1rem}
+.mprev{display:flex;flex-direction:column;align-items:center}
+#m-cv{width:min(280px,100%);height:auto;border-radius:20px;box-shadow:0 24px 48px -20px rgba(0,0,0,.45);background:#fff}
+.mthemes{display:flex;gap:8px;margin-top:12px;width:100%}.mthemes button{flex:1;min-height:36px;border-radius:999px;font-family:var(--fd);font-size:.76rem}
+.mthemes button[aria-selected=true]{background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--brand-ink);border-color:transparent}
+.mquick{width:100%;margin-top:14px;padding:12px;border-radius:18px;background:var(--field);border:1px solid var(--line)}
+.mquick label{margin:0 0 6px;font-size:.8rem}.mquick-row{display:flex;gap:8px;align-items:center}.mquick-row .amt{flex:1}.mquick-row input{min-height:42px;border-radius:12px;background:var(--solid)}
+.mquick-row button{min-height:42px;border-radius:12px;padding:0 12px;font-size:.78rem}
+.mquick .chips{margin-top:8px}.mquick .chip{min-height:34px;font-size:.78rem}
+.macts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:14px}
+.macts button{min-height:46px;font-family:var(--fd);font-size:.78rem;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.macts-sub{display:flex;gap:8px;width:100%;margin-top:8px}.macts-sub button{flex:1;min-height:38px;border-radius:12px;font-size:.78rem}
+.actlist{display:grid;gap:8px}
+.actlist button{width:100%;min-height:48px;justify-content:flex-start;display:flex;align-items:center;gap:12px;padding:0 14px;border-radius:15px;font-family:var(--fd);font-size:.88rem;text-align:left}
+.actlist button.danger{color:var(--err);border-color:color-mix(in srgb,var(--err) 30%,var(--line))}
+.tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}.tagrow button{min-height:34px;padding:0 12px;border-radius:999px;font-size:.78rem}.tagrow button[aria-checked=true]{background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--brand-ink);border-color:transparent}
+.sform{display:grid;gap:10px}.sform label{margin:4px 0 2px;font-size:.82rem}.sform input{min-height:44px;border-radius:13px}
+.sform-btns{display:flex;gap:8px;margin-top:8px}.sform-btns button{flex:1;min-height:46px}
+.bak-btns{display:grid;gap:10px}.bak-btns button{min-height:50px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--fd)}
+.bak-info{font-size:.82rem;color:var(--mute);line-height:1.45;margin:0 0 12px}
+
+@media(max-width:520px){
+ .msheet.asheet{align-self:flex-end;border-radius:26px 26px 18px 18px}
+ .mbg:has(.asheet){align-items:flex-end;padding:10px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{body::before{display:none}body>*:not(#pimg){display:none!important}#pimg{display:block;margin:0 auto;max-width:100%;max-height:100vh}}
 </style>
 </head>
 <body>
@@ -182,7 +277,7 @@ footer .apk{display:inline-block;margin:10px 0 6px;padding:11px 18px;border-radi
  <div class="hbtns"><button class="pill hide" id="install" type="button">📲 Install app</button><button class="icon" id="snd" type="button" aria-label="Sounds on" aria-pressed="true">🔔</button><button class="icon" id="theme" type="button" aria-label="Toggle dark mode">🌓</button></div>
 </header>
 <div class="upd hide" id="upd" role="status"><div class="upd-i" aria-hidden="true">🔄</div><div class="upd-b"><b id="upd-t"></b><small id="upd-n"></small></div><div class="upd-a"><button class="primary" id="upd-go" type="button">Update</button><button id="upd-later" type="button">Later</button></div></div>
-<div class="modes" id="modes" data-mode="upi" role="tablist" aria-label="QR type"><button type="button" role="tab" data-mode="upi" aria-selected="true"><i>📲</i><span>UPI QR</span></button><button type="button" role="tab" data-mode="cc" aria-selected="false"><i>💳</i><span>Credit Card QR</span></button></div>
+
 <section class="card payc" id="pay" aria-live="polite">
  <div class="pay-hd"><img class="bk hide" id="pay-bk" alt=""><div><div class="pay-sm" id="pay-sm">You are paying</div><h2 class="pay-to" id="pay-to">…</h2></div></div>
  <div class="pay-amt" id="pay-amt"></div><div class="pay-note" id="pay-note"></div>
@@ -193,8 +288,13 @@ footer .apk{display:inline-block;margin:10px 0 6px;padding:11px 18px;border-radi
  <div class="pay-qr hide" id="pay-qr"><div class="pay-lbl">On a computer? Scan this with your phone's UPI app</div><canvas id="pay-cv" width="320" height="320"></canvas></div>
  <div class="pay-ft"><a href="./">✨ Create your own QR</a> · <a href="./" id="pay-edit">✏️ Edit this</a></div>
 </section>
-<main class="grid">
+
+<main class="grid" id="editor">
  <section class="card" aria-label="Payment details">
+  <div class="editbar hide" id="edit-bar">
+   <b>✏️ Editing <span id="edit-name"></span></b>
+   <div class="editbar-acts"><button class="primary" id="edit-upd" type="button">💾 Update</button><button id="edit-new" type="button">📑 Save copy</button><button id="edit-exit" type="button">✕</button></div>
+  </div>
   <h2 class="sec"><span>1</span><b id="s1t">Payee</b></h2>
   <label for="name" id="l-name">🏪 Merchant / Payee name</label>
   <input id="name" maxlength="50" autocomplete="off" placeholder="e.g. Sharma Medical Store">
@@ -215,7 +315,7 @@ footer .apk{display:inline-block;margin:10px 0 6px;padding:11px 18px;border-radi
   <div id="f-bank" class="hide"><label for="acc">Bank account number</label><div class="inp"><input id="acc" inputmode="numeric" maxlength="18" placeholder="9 to 18 digits"><button class="pst" type="button" data-for="acc" aria-label="Paste account number">📋</button></div><div class="msg" id="e-acc"></div>
    <label for="ifsc">IFSC code</label><div class="inp"><input id="ifsc" maxlength="11" autocapitalize="characters" placeholder="SBIN0001234"><button class="pst" type="button" data-for="ifsc" aria-label="Paste IFSC code">📋</button></div><div class="msg" id="e-ifsc"></div></div>
   <div id="f-aad" class="hide"><label for="aad">Aadhaar number</label><div class="inp"><input id="aad" inputmode="numeric" maxlength="12" placeholder="12 digits"><button class="pst" type="button" data-for="aad" aria-label="Paste Aadhaar number">📋</button></div><div class="hint">Not every UPI app supports Aadhaar-based payments. Use a UPI ID if scans fail.</div><div class="msg" id="e-aad"></div></div>
- </div>
+  </div>
   <div id="sec-cc" class="hide">
   <h2 class="sec"><span>2</span>Select card bank</h2>
   <div class="lrow"><label id="l-rail">💳 Choose your bank</label><button class="ea" id="up2" type="button" aria-label="Upload an existing card QR image to auto-fill"><i>📷</i><span class="t">Upload QR</span></button></div>
@@ -226,7 +326,7 @@ footer .apk{display:inline-block;margin:10px 0 6px;padding:11px 18px;border-radi
   <div id="f-ccnum"><label for="ccnum" id="l-ccnum">Card number</label><div class="inp"><input id="ccnum" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="19" placeholder="0000 0000 0000 0000"><button class="pst" type="button" data-for="ccnum" aria-label="Paste card number">📋</button></div><div class="msg" id="e-ccnum"></div><div class="hint">🔒 Used only on your device to build the QR. Never uploaded or saved.</div></div>
   <div id="f-ccmob" class="hide"><label for="ccmob">Mobile number registered with the card</label><div class="inp"><input id="ccmob" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="9876543210"><button class="pst" type="button" data-for="ccmob" aria-label="Paste mobile number">📋</button></div><div class="msg" id="e-ccmob"></div>
    <label for="cc4">Last 4 digits of the card</label><div class="inp"><input id="cc4" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234"><button class="pst" type="button" data-for="cc4" aria-label="Paste last 4 digits">📋</button></div><div class="msg" id="e-cc4"></div></div>
- </div>
+  </div>
   <div class="msg" id="e-qr"></div>
   <input type="file" id="qrfile" accept="image/*" hidden>
   <div class="qrsum hide" id="qrsum" role="status"></div>
@@ -240,6 +340,7 @@ footer .apk{display:inline-block;margin:10px 0 6px;padding:11px 18px;border-radi
   <div class="opts"><label class="tg"><input type="checkbox" id="showid" checked><span>Show UPI ID on the card image</span></label><div class="hint sm hide" id="showid-h">Turn off to keep your card number private.</div></div>
   <div class="foot2"><label class="chk"><input type="checkbox" id="rem"><span>Remember these details on this device only (stored in your browser, never uploaded).</span></label><button class="ghost" id="clr" type="button">🧹 Clear / New QR</button></div>
  </section>
+
  <section class="card prev" aria-live="polite" aria-label="QR code preview">
   <div class="empty" id="empty"><svg class="ph" viewBox="0 0 120 120" aria-hidden="true"><g fill="currentColor"><path d="M10 10h32v32H10zm8 8v16h16V18zM78 10h32v32H78zm8 8v16h16V18zM10 78h32v32H10zm8 8v16h16V86z"/><rect x="52" y="12" width="9" height="9" rx="2"/><rect x="52" y="30" width="9" height="9" rx="2"/><rect x="64" y="21" width="9" height="9" rx="2"/><rect x="52" y="52" width="9" height="9" rx="2"/><rect x="78" y="52" width="9" height="9" rx="2"/><rect x="96" y="52" width="14" height="9" rx="2"/><rect x="12" y="52" width="14" height="9" rx="2"/><rect x="52" y="78" width="9" height="14" rx="2"/><rect x="78" y="78" width="14" height="9" rx="2"/><rect x="96" y="96" width="14" height="14" rx="3"/><rect x="66" y="96" width="9" height="14" rx="2"/></g></svg><b>Your premium QR card appears here</b><small>Enter the payee name and a UPI ID, or upload an existing QR.</small></div>
   <div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="QR card. Swipe, or use the left and right arrow keys, to change design."><div class="tilt" id="tilt"><canvas id="cv" class="hide" width="1080" height="1700" role="img" aria-label="Generated UPI QR code card"></canvas><div class="gloss" id="gloss"></div></div></div>
@@ -252,13 +353,132 @@ footer .apk{display:inline-block;margin:10px 0 6px;padding:11px 18px;border-radi
    <button id="b-jpg" type="button" disabled><i>📥</i>Download JPG</button>
    <button id="b-share" type="button" disabled><i>💬</i>Share</button>
   </div>
-  <div class="more">More: <button id="b-svg" type="button" disabled>SVG</button>·<button id="b-print" type="button" disabled>Print</button>·<button id="b-save" type="button" disabled>⭐ Save</button>·<button id="b-plink" type="button" disabled>🔗 Pay link</button></div>
-  <div class="saved hide" id="saved"><h3>⭐ Saved QRs <span style="font-weight:400;color:var(--mute)">(on this device only)</span></h3><div class="sl" id="sl"></div></div>
+  <div class="more"><span>More:</span><button id="b-svg" type="button" disabled>SVG</button>·<button id="b-print" type="button" disabled>Print</button>·<button id="b-save" type="button" disabled>⭐ Save to Library</button><span id="b-snew-w" class="hide">·<button id="b-save-new" type="button" disabled>📑 Save copy</button></span>·<button id="b-plink" type="button" disabled>🔗 Pay link</button></div>
+  <div class="saved hide" id="saved"><div class="saved-hd"><h3>⭐ Quick Library</h3><button type="button" id="open-lib-btn">Open Library →</button></div><div class="sl" id="sl"></div></div>
  </section>
 </main>
-<details><summary>How it works &amp; privacy</summary><p><b>Credit Card QR:</b> several banks give every credit card a UPI address (Axis, ICICI, SBI Card, IDFC FIRST, AU, American Express). Pick your bank, enter the details it needs, and the QR lets anyone pay your card bill from a UPI app. Formats come from the banks and cardholder communities and can change, so always send a small test payment first. Card numbers are used only on your device and are never saved.</p><p>The QR encodes a standard UPI payment link (upi://pay) with your payee address, name, optional amount and note. Anyone can scan it with Google Pay, PhonePe, Paytm, BHIM, WhatsApp or any bank UPI app. Everything is generated locally in your browser – no server, no tracking, no signup. Always scan and verify the payee name shown by your UPI app before paying.</p></details>
-<footer><div class="ver" id="ver">Dynamic UPI QR Code · v5.5</div><div class="hide" id="appf"><span>Works online &amp; offline</span> · <a href="#" id="chk">Check for updates</a></div><a class="apk hide" id="apk" href="downloads/Dynamic-UPI-QR-Code-latest.apk" download>📱 Get the Android app</a><div>© 2026 Rana. All rights reserved.</div><div class="dis">Independent tool – not affiliated with NPCI, BHIM, or any bank or payment app.</div></footer>
+
+<section id="library" class="lib hide" aria-label="QR Library">
+ <div class="card">
+  <div class="lib-top">
+   <div><h2>🗂️ QR Library</h2><p class="lib-sub" id="lib-sub">Saved QRs on this device only</p></div>
+   <div class="lib-hacts">
+    <button class="primary" id="lib-new" type="button">+ New QR</button>
+    <button id="lib-scan" type="button">📷 Import QR</button>
+    <button id="lib-bak" type="button">📦 Backup</button>
+   </div>
+  </div>
+  <div class="lib-search"><input id="lib-q" type="search" autocomplete="off" placeholder="Search name, UPI ID, bank, note, tag…"><button type="button" id="lib-qclr" class="lib-qclr hide" aria-label="Clear search">✕</button></div>
+  <div class="lib-ctrl">
+   <div class="lib-filters" id="lib-filters" role="group" aria-label="Filter saved QRs">
+    <button type="button" class="fchip" data-f="all" aria-pressed="true">All</button>
+    <button type="button" class="fchip" data-f="upi" aria-pressed="false">UPI</button>
+    <button type="button" class="fchip" data-f="cc" aria-pressed="false">Credit Card</button>
+    <button type="button" class="fchip" data-f="fav" aria-pressed="false">Pinned ★</button>
+   </div>
+   <select id="lib-sort" class="lib-sort" aria-label="Sort saved QRs">
+    <option value="recent">Pinned &amp; Recent</option>
+    <option value="used">Most Used</option>
+    <option value="name">Name (A–Z)</option>
+    <option value="amt">Amount (High–Low)</option>
+   </select>
+  </div>
+  <div class="lib-tags hide" id="lib-tags" role="group" aria-label="Filter by tag"></div>
+ </div>
+ <div class="card lib-empty hide" id="lib-empty">
+  <div class="ico" id="lib-e-ico">🗂️</div>
+  <b id="lib-e-ttl">Your QR Library is empty</b>
+  <small id="lib-e-msg">Save any QR code from the UPI or Credit Card tab, or import a QR image to edit, share, and download anytime.</small>
+  <div class="lib-empty-acts" id="lib-e-acts">
+   <button class="primary" id="lib-e-new" type="button">✨ Create QR</button>
+   <button id="lib-e-scan" type="button">📷 Import QR image</button>
+   <button class="hide" id="lib-e-rst" type="button">Clear filters</button>
+  </div>
+ </div>
+ <div class="lib-grid" id="lib-grid"></div>
+</section>
+
+<details id="how-details"><summary>How it works &amp; privacy</summary><p><b>Credit Card QR:</b> several banks give every credit card a UPI address (Axis, ICICI, SBI Card, IDFC FIRST, AU, American Express). Pick your bank, enter the details it needs, and the QR lets anyone pay your card bill from a UPI app. Formats come from the banks and cardholder communities and can change, so always send a small test payment first. Card numbers are used only on your device and are never saved.</p><p>The QR encodes a standard UPI payment link (upi://pay) with your payee address, name, optional amount and note. Anyone can scan it with Google Pay, PhonePe, Paytm, BHIM, WhatsApp or any bank UPI app. Everything is generated locally in your browser – no server, no tracking, no signup. Always scan and verify the payee name shown by your UPI app before paying.</p></details>
+<footer><div class="ver" id="ver">Dynamic UPI QR Code · v6.0</div><div class="hide" id="appf"><span>Works online &amp; offline</span> · <a href="#" id="chk">Check for updates</a></div><a class="apk hide" id="apk" href="downloads/Dynamic-UPI-QR-Code-latest.apk" download>📱 Get the Android app</a><div>© 2026 Rana. All rights reserved.</div><div class="dis">Independent tool – not affiliated with NPCI, BHIM, or any bank or payment app.</div></footer>
 </div>
+
+<nav class="dock" id="dock" data-tab="upi" role="tablist" aria-label="Main navigation">
+ <div class="dock-ind" aria-hidden="true"></div>
+ <button type="button" role="tab" data-tab="upi" aria-selected="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 20h3"/></svg><span>UPI</span></button>
+ <button type="button" role="tab" data-tab="cc" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg><span>Credit Card</span></button>
+ <button type="button" role="tab" data-tab="lib" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Library</span><span class="dock-cnt hide" id="lib-cnt">0</span></button>
+</nav>
+
+<div class="mbg hide" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qm-ttl">
+ <div class="msheet">
+  <div class="msheet-hd"><h3 id="qm-ttl">QR Preview</h3><button type="button" class="mclose" id="qm-cls" aria-label="Close preview">✕</button></div>
+  <div class="mprev">
+   <canvas id="m-cv" width="1080" height="1700"></canvas>
+   <div class="mthemes" id="qm-themes" role="tablist" aria-label="Preview card design">
+    <button type="button" role="tab" data-d="emerald" aria-selected="true">Emerald</button>
+    <button type="button" role="tab" data-d="midnight" aria-selected="false">Midnight</button>
+    <button type="button" role="tab" data-d="tricolor" aria-selected="false">Tricolor</button>
+   </div>
+   <div class="mquick">
+    <label for="qm-amt">⚡ Quick amount for this payment (optional)</label>
+    <div class="mquick-row"><div class="amt"><span>₹</span><input id="qm-amt" inputmode="decimal" placeholder="Any amount"></div><button type="button" id="qm-rst">Reset</button><button type="button" class="primary hide" id="qm-saveamt">Save ₹</button></div>
+    <div class="chips"><button class="chip" type="button" data-ma="100">₹100</button><button class="chip" type="button" data-ma="500">₹500</button><button class="chip" type="button" data-ma="1000">₹1,000</button><button class="chip" type="button" data-ma="2000">₹2,000</button></div>
+   </div>
+   <div class="macts">
+    <button class="primary" type="button" id="qm-open">🚀 Pay</button>
+    <button type="button" id="qm-jpg">📥 JPG</button>
+    <button type="button" id="qm-share">💬 Share</button>
+   </div>
+   <div class="macts-sub">
+    <button type="button" id="qm-svg">🧩 SVG</button>
+    <button type="button" id="qm-plink">🔗 Pay link</button>
+    <button type="button" id="qm-edit">✏️ Open in Edit</button>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="mbg hide" id="save-modal" role="dialog" aria-modal="true" aria-labelledby="sm-ttl">
+ <div class="msheet">
+  <div class="msheet-hd"><h3 id="sm-ttl">Save QR to Library</h3><button type="button" class="mclose" id="sm-cls" aria-label="Close">✕</button></div>
+  <div class="sform">
+   <div class="hint" id="sm-addr" style="margin:0;word-break:break-all"></div>
+   <div><label for="sm-name">Display name</label><input id="sm-name" maxlength="50" placeholder="e.g. Sharma Medical Store"></div>
+   <div class="row">
+    <div><label for="sm-amt">Amount (optional)</label><input id="sm-amt" inputmode="decimal" placeholder="Any amount"></div>
+    <div><label for="sm-note">Note (optional)</label><input id="sm-note" maxlength="50" placeholder="e.g. Monthly bill"></div>
+   </div>
+   <div><label for="sm-tag">Category tag (optional)</label><input id="sm-tag" maxlength="20" placeholder="e.g. Business, Rent, Bills">
+    <div class="tagrow" id="sm-tags"><button type="button" data-t="">None</button><button type="button" data-t="Business">Business</button><button type="button" data-t="Personal">Personal</button><button type="button" data-t="Bills">Bills</button><button type="button" data-t="Rent">Rent</button><button type="button" data-t="Family">Family</button></div>
+   </div>
+   <div><label>Card theme</label><div class="mthemes" id="sm-themes"><button type="button" data-d="emerald" aria-selected="true">Emerald</button><button type="button" data-d="midnight" aria-selected="false">Midnight</button><button type="button" data-d="tricolor" aria-selected="false">Tricolor</button></div></div>
+   <label class="tg"><input type="checkbox" id="sm-show" checked><span>Show UPI ID on card image</span></label>
+   <label class="tg"><input type="checkbox" id="sm-fav"><span>Pin to top of Library (★)</span></label>
+   <div class="sform-btns"><button type="button" id="sm-edit">✏️ Open in Editor</button><button type="button" class="primary" id="sm-save">⭐ Save to Library</button></div>
+  </div>
+ </div>
+</div>
+
+<div class="mbg hide" id="act-modal" role="dialog" aria-modal="true" aria-labelledby="am-ttl">
+ <div class="msheet asheet">
+  <div class="msheet-hd"><h3 id="am-ttl">QR Actions</h3><button type="button" class="mclose" id="am-cls" aria-label="Close">✕</button></div>
+  <div class="actlist" id="am-list"></div>
+ </div>
+</div>
+
+<div class="mbg hide" id="bak-modal" role="dialog" aria-modal="true" aria-labelledby="bm-ttl">
+ <div class="msheet asheet">
+  <div class="msheet-hd"><h3 id="bm-ttl">📦 Backup &amp; Restore Library</h3><button type="button" class="mclose" id="bm-cls" aria-label="Close">✕</button></div>
+  <p class="bak-info">Export all saved QRs to a JSON file on your device so you can restore or transfer them anytime. Card numbers and Aadhaar numbers are never included.</p>
+  <div class="bak-btns">
+   <button class="primary" type="button" id="bak-exp">📤 Export Library Backup (.json)</button>
+   <button type="button" id="bak-imp">📥 Import Backup (.json)</button>
+   <button type="button" id="bak-clr" style="color:var(--err);border-color:color-mix(in srgb,var(--err) 35%,var(--line))">🗑️ Clear Entire Library</button>
+  </div>
+  <input type="file" id="lib-json-in" accept=".json,application/json" hidden>
+ </div>
+</div>
+
 <img id="pimg" alt="UPI QR code for printing">
 <div id="toast" role="status"></div>
 <script src="qrcode.js"></script>
@@ -268,19 +488,22 @@ footer .apk{display:inline-block;margin:10px 0 6px;padding:11px 18px;border-radi
 <script>
 (()=>{
 "use strict";
-const APP=window.AndroidApp||null,VER="5.5";
-const $=id=>document.getElementById(id),KEY="dupi.v1",TKEY="dupi.theme";
+const APP=window.AndroidApp||null,VER="6.0";
+const $=id=>document.getElementById(id),KEY="dupi.v1",TKEY="dupi.theme",SK="dupi.saved";
 const el=Object.fromEntries(["name","type","vpa","mob","hnd","acc","ifsc","aad","amt","note","ccnum","ccmob","cc4","rem"].map(k=>[k,$(k)]));
-const btn=["jpg","svg","open","share","print","copy","save","plink"].map(k=>$("b-"+k));
+const btn=["jpg","svg","open","share","print","copy","save","save-new","plink"].map(k=>$("b-"+k));
 let payRedraw=null,cur=null,tt,design="emerald",need=false,dT=0,dRaf=0,pT=0,qcache=null;
-const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
-const toast=(m,a)=>{const t=$("toast");t.textContent=m;t.style.pointerEvents="";if(a){const b=document.createElement("button");b.type="button";b.textContent=a.label;b.onclick=()=>{a.fn();t.classList.remove("on")};t.append(" ",b);t.style.pointerEvents="auto"}t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),a?5500:2200)};
+let activeTab="upi",lastGenTab="upi",editingId=null,qrTarget="editor",bakConfirm=false;
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
+const toast=(m,a)=>{const t=$("toast");t.textContent=m;t.style.pointerEvents="";if(a){const b=document.createElement("button");b.type="button";b.textContent=a.label;b.onclick=()=>{a.fn();t.classList.remove("on")};t.append(" ",b);t.style.pointerEvents="auto"}t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),a?5500:2400)};
 const enc=s=>encodeURIComponent(s).replace(/%40/g,"@");
-const clean=s=>s.replace(/[\u0000-\u001f\u007f<>]/g,"").replace(/\s+/g," ").trim();
+const clean=s=>String(s||"").replace(/[\u0000-\u001f\u007f<>]/g,"").replace(/\s+/g," ").trim();
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const uid=()=>"q_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7);
 
 function resolve(){
  if(mode==="cc")return resolveCC();
- const e={},t=el.type.value,name=clean(el.name.value);let vpa="",ok=true,touched=false;
+ const e={},t=el.type.value,name=clean(el.name.value);let vpa="",touched=false;
  if(!name)e.name="Enter the merchant or payee name.";
  if(t=="vpa"){const v=el.vpa.value.trim();touched=!!v;
   if(!v)e.vpa="Enter a UPI ID.";else if(!/^[a-zA-Z0-9._-]{2,64}@[a-zA-Z][a-zA-Z0-9.]{1,40}$/.test(v))e.vpa="Use the format name@bank, e.g. shop@okaxis.";else vpa=v}
@@ -295,15 +518,13 @@ function resolve(){
  const a=el.amt.value.trim().replace(/,/g,"");let am="";
  if(a){if(!/^\d{1,8}(\.\d{1,2})?$/.test(a)||+a<=0)e.amt="Enter a valid amount, up to 2 decimals.";else{am=(+a).toFixed(2);if(+a>100000)e.warn="Many UPI apps cap a single payment at ₹1,00,000."}}
  const note=clean(el.note.value);
- const key={vpa:"vpa",mob:"mob",bank:"acc",aad:"aad"}[t];
- const show=new Set(["name",key,t=="bank"?"ifsc":null,"amt"]);
  return{e,name,vpa,am,note,ok:!Object.keys(e).filter(k=>k!="warn").length&&vpa&&name,touched,t};
 }
 const uriOf=r=>"upi://pay?pa="+enc(r.vpa)+"&pn="+enc(r.name)+(r.am?"&am="+r.am:"")+"&cu=INR"+(r.note?"&tn="+enc(r.note):"");
 function qrOf(text,ecl){const q=qrcode(0,ecl||"M");q.addData(text,"Byte");q.make();return q}
 
 const LG={};
-try{for(const k in(window.UPI_LOGOS||{})){const L=window.UPI_LOGOS[k],i=new Image();LG[k]={i,w:L.w,h:L.h,ok:0};i.onload=()=>{LG[k].ok=1;if(typeof cur!=="undefined"&&cur)render();if(typeof payRedraw==="function"&&payRedraw)payRedraw()};i.src=L.src}}catch{}
+try{for(const k in(window.UPI_LOGOS||{})){const L=window.UPI_LOGOS[k],i=new Image();LG[k]={i,w:L.w,h:L.h,ok:0};i.onload=()=>{LG[k].ok=1;if(typeof cur!=="undefined"&&cur)render();if(typeof payRedraw==="function"&&payRedraw)payRedraw();if(typeof redrawModal==="function")redrawModal()};i.src=L.src}}catch{}
 function centerLogo(x,cx,cy,sq){const L=LG.bhim;if(!L||!L.ok)return;x.save();x.fillStyle="#fff";rr(x,cx-sq/2,cy-sq/2,sq,sq,sq*.24);x.fill();x.strokeStyle="rgba(15,23,42,.12)";x.lineWidth=Math.max(1,sq/48);x.stroke();const ih=sq*.68,iw=ih*L.w/L.h;x.drawImage(L.i,cx-iw/2,cy-ih/2,iw,ih);x.restore()}
 function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
 const FI="Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",FD="Sora,Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif",FF=FI;
@@ -313,8 +534,10 @@ const THEMES={
  tricolor:{bg:["#0a1a4f","#1e3a8a","#3b5bdb"],deco:"rgba(255,255,255,.07)",card:["#ffffff","#fffaf3"],ttl:["#ff7a00","#138808"],sub:"#475569",pill:["#fff4e5","#ffb366","#7a3d00"],frame:["#ff9933","#1e3a8a","#138808"],amt:["#1e3a8a","#3b5bdb","#ffffff"],vpa:"#0f172a",note:"#475569",div:"#e2e8f0",lbl:"#94a3b8",foot:"#475569",strip:0,orn:"tri"}};
 const THEMES_CC={emerald:{...THEMES.emerald,bg:["#0d0630","#3a2a9c","#8b5cf6"],ttl:["#4f35c9","#d6336c"],pill:["#f3efff","#c9b8ff","#2c1a78"],frame:["#8b5cf6","#ec4899","#4f35c9"],amt:["#4f35c9","#8b5cf6","#ffffff"],vpa:"#2a2150",lbl:"#9a8fc4"}};
 const maskId=v=>v.replace(/\d{8,}/g,m=>"•".repeat(m.length-4)+m.slice(-4));
-function drawCard(q,r){
- const cc=r.cc,T=(cc&&THEMES_CC[design])||THEMES[design]||THEMES.emerald,c=$("cv"),x=c.getContext("2d"),W=1080,H=1700,n=q.getModuleCount();x.textAlign="center";x.textBaseline="alphabetic";
+
+function renderCardToCanvas(c,q,r,cardDesign){
+ const cc=r.cc,dKey=THEMES[cardDesign]?cardDesign:"emerald",T=(cc&&THEMES_CC[dKey])||THEMES[dKey]||THEMES.emerald,x=c.getContext("2d"),W=1080,H=1700,n=q.getModuleCount();
+ x.clearRect(0,0,W,H);x.textAlign="center";x.textBaseline="alphabetic";
  const lg=(a,b,d,e,cols)=>{const g=x.createLinearGradient(a,b,d,e);cols.forEach((k,i)=>g.addColorStop(i/(cols.length-1),k));return g};
  x.fillStyle=lg(0,0,W,H,T.bg);x.fillRect(0,0,W,H);
  x.fillStyle=T.deco;[[120,160,260],[980,420,320],[160,1440,300],[940,1620,220]].forEach(([a,b,d])=>{x.beginPath();x.arc(a,b,d,0,7);x.fill()});
@@ -353,6 +576,8 @@ function drawCard(q,r){
   let X=(W-tot)/2;L.forEach((l,i)=>{x.drawImage(l.i,X,Y,ws[i],hh);X+=ws[i]+gap})}
  x.fillStyle=T.foot;x.font="500 26px "+FF;x.fillText(cc?"🔒 Verify the cardholder name in your UPI app before paying":"🔒 Always verify the payee name in your UPI app before paying",W/2,1626);
 }
+function drawCard(q,r){renderCardToCanvas($("cv"),q,r,design)}
+
 function svgOf(q){const n=q.getModuleCount(),m=4;let d="";
  for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))d+=`M${j+m} ${i+m}h1v1h-1z`;
  const s=n+m*2,L=(window.UPI_LOGOS||{}).bhim,sq=n*.18,ih=sq*.68,iw=ih*(L?L.w/L.h:1),c=s/2;
@@ -362,9 +587,9 @@ function svgOf(q){const n=q.getModuleCount(),m=4;let d="";
 function drawNow(){clearTimeout(dT);cancelAnimationFrame(dRaf);if(need&&cur){need=false;drawCard(cur.q,cur.r)}}
 function scheduleDraw(){need=true;clearTimeout(dT);dT=setTimeout(()=>{dRaf=requestAnimationFrame(()=>{if(need&&cur){need=false;drawCard(cur.q,cur.r)}})},60)}
 function render(){
- const r=resolve(),{e}=r;r.show=$("showid").checked;vHint();document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",el.amt.value.replace(/,/g,"")===c.dataset.v));
+ const r=resolve(),{e}=r;r.show=$("showid").checked;vHint();document.querySelectorAll("#editor .chip").forEach(c=>c.classList.toggle("on",el.amt.value.replace(/,/g,"")===c.dataset.v));
  const map={name:"e-name",vpa:"e-vpa",mob:"e-mob",acc:"e-acc",ifsc:"e-ifsc",aad:"e-aad",amt:"e-amt",ccnum:"e-ccnum",ccmob:"e-ccmob",cc4:"e-cc4"};
- for(const k in map){const dirty=el[k].dataset.d=="1"||el[k].value;const m=e[k]&&(el[k].dataset.d=="1")?e[k]:"";$(map[k]).textContent=m;el[k].setAttribute("aria-invalid",m?"true":"false")}
+ for(const k in map){const m=e[k]&&(el[k].dataset.d=="1")?e[k]:"";$(map[k]).textContent=m;el[k].setAttribute("aria-invalid",m?"true":"false")}
  if(e.amt===undefined&&e.warn)$("e-amt").textContent=e.warn;
  {const w=$("e-ccnum"),lw=mode==="cc"&&r.cc&&r.cc.warn&&!e.ccnum;if(lw)w.textContent=r.cc.warn;w.classList.toggle("warnmsg",!!lw)}
  const on=!!r.ok;cur=null;
@@ -381,36 +606,44 @@ function layout(){
  $("showid-h").classList.toggle("hide",!cc);$("sec-upi").classList.toggle("hide",cc);$("sec-cc").classList.toggle("hide",!cc);
  $("f-ccnum").classList.toggle("hide",!pan);$("f-ccmob").classList.toggle("hide",pan);$("iv").classList.toggle("hide",B.id!=="icici");
  $("l-name").textContent=cc?"👤 Cardholder name (optional)":"🏪 Merchant / Payee name";el.name.placeholder=cc?"Name on the card":"e.g. Sharma Medical Store";$("s1t").textContent=cc?"Cardholder":"Payee";
- $("sub").textContent=cc?"Collect credit card bills via UPI":"Premium payment QR cards in seconds";
+ $("sub").textContent=activeTab==="lib"?"Your saved QR cards · edit, share & download":cc?"Collect credit card bills via UPI":"Premium payment QR cards in seconds";
  el.ccnum.placeholder=B.id==="amex"?"0000 000000 00000":"0000 0000 0000 0000";el.ccnum.maxLength=B.id==="amex"?17:19;$("l-ccnum").textContent=B.s+" card number ("+(B.id==="amex"?15:16)+" digits)";
  const fm=B.id==="icici"&&iv==="p"?B.fp:B.f;$("bnote").className="bnote"+(B.any?"":" warn");$("bnote").innerHTML=(B.any?"✅ Works with any UPI app":"⚠️ Works only in <b>BHIM SBI Pay</b> / YONO SBI")+"<code>"+fm+"</code>";
- document.querySelectorAll("#modes button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.mode===mode)));$("modes").dataset.mode=mode;document.documentElement.dataset.mode=mode;{const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=cc?"#5b3fd6":"#0f766e"}syncDesign();
+ document.documentElement.dataset.mode=activeTab==="lib"?"upi":mode;
+ syncSystemBars();syncDesign();
  document.querySelectorAll(".bank").forEach(t=>{const on=t.dataset.b===bank;t.setAttribute("aria-checked",String(on));t.tabIndex=on?0:-1});
- document.querySelectorAll("#iv button").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.v===iv)))}
-const slug=()=>(mode==="cc"?"card-qr-"+bank+"-":"upi-qr-")+(clean(el.name.value).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"code")+(cur&&cur.r.am?"-"+cur.r.am:"");
+ document.querySelectorAll("#iv button").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.v===iv)));
+}
+
+const slugOfRecord=r=>(r.cc?"card-qr-"+r.cc.b.id+"-":"upi-qr-")+(clean(r.name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"code")+(r.am?"-"+r.am:"");
+const slug=()=>cur?slugOfRecord(cur.r):"upi-qr";
 const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(b)});
 async function copyText(t){if(APP&&APP.copy){try{APP.copy(t);return true}catch{}}try{await navigator.clipboard.writeText(t);return true}catch{}const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch{}a.remove();return ok}
 const save=async(blob,name)=>{if(APP&&APP.saveFile){try{APP.saveFile(await b64(blob),name,blob.type||"application/octet-stream");return}catch{}}const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 const jpg=()=>fontsP.then(()=>new Promise(res=>{drawNow();$("cv").toBlob(res,"image/jpeg",.95)}));
 const payLink=r=>uriOf(r);
 const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch{}};
-$("b-jpg").onclick=async()=>{if(cur){buzz();playSound("tick");save(await jpg(),slug()+".jpg");toast("📥 JPG saved to your device")}};
+async function shareRecord(r,blob,fname){
+ const link=uriOf(r),text=shareText(r,link);
+ if(APP&&APP.shareImage){APP.shareImage(await b64(blob),fname,text);return}
+ const f=new File([blob],fname,{type:"image/jpeg"});
+ if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"Pay "+r.name,text});
+ else if(navigator.share)await navigator.share({title:"Pay "+r.name,text});
+ else{save(blob,fname);open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");toast("💬 JPG saved – attach it in WhatsApp")}
+}
+
+$("b-jpg").onclick=async()=>{if(!cur)return;const fn=slug()+".jpg";buzz();playSound("tick");save(await jpg(),fn);toast("📥 JPG saved to your device")};
 $("b-svg").onclick=()=>{if(cur){save(new Blob([svgOf(cur.q)],{type:"image/svg+xml"}),slug()+".svg");toast("🧩 SVG downloaded")}};
-$("b-copy").onclick=async()=>{if(!cur)return;buzz();playSound("tick");const ok=await copyText(cur.u);
+$("b-copy").onclick=async()=>{if(!cur)return;const u=cur.u;buzz();playSound("tick");const ok=await copyText(u);
  const b=$("b-copy");if(ok){b.textContent="✅ Copied";b.classList.add("done");toast("📋 UPI link copied");setTimeout(()=>{b.textContent="📋 Copy";b.classList.remove("done")},1800)}else toast("Copy failed")};
 $("b-open").onclick=()=>{if(!cur)return;buzz();if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){toast("🚀 Opening your UPI app…");location.href=cur.u}else toast("📱 Open this page on your phone, or scan the QR")};
 $("b-print").onclick=()=>{if(!cur)return;drawNow();const i=$("pimg");i.removeAttribute("src");i.onload=()=>{i.onload=null;window.print()};i.src=$("cv").toDataURL("image/jpeg",.92)};
-$("b-share").onclick=async()=>{if(!cur)return;buzz();const r=cur.r,link=cur.u,text=shareText(r,link);
- try{const b=await jpg();if(APP&&APP.shareImage){APP.shareImage(await b64(b),slug()+".jpg",text);return}const f=new File([b],slug()+".jpg",{type:"image/jpeg"});
-  if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"Pay "+r.name,text});
-  else if(navigator.share)await navigator.share({title:"Pay "+r.name,text});
-  else{save(b,slug()+".jpg");open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");toast("💬 JPG saved - attach it in WhatsApp")}}
- catch(e){if(e&&e.name!="AbortError")toast("Could not share")}};
+$("b-share").onclick=async()=>{if(!cur)return;buzz();const r=cur.r,fn=slug()+".jpg";try{await shareRecord(r,await jpg(),fn)}catch(e){if(e&&e.name!="AbortError")toast("Could not share")}};
+$("b-plink").addEventListener("click",async()=>{if(!cur)return;buzz();playSound("tick");toast(await copyText(payLink(cur.r))?"🔗 Pay link copied – opens the UPI app":"Copy failed")});
 
 Object.values(el).forEach(i=>{i.addEventListener("input",()=>{if(i==el.ifsc)i.value=i.value.toUpperCase();if(["mob","acc","aad","ccmob","cc4"].includes(i.id))i.value=i.value.replace(/\D/g,"");if(i===el.ccnum)fmtField(i);render()});i.addEventListener("blur",()=>{i.dataset.d="1";render()});i.addEventListener("change",()=>{if(i==el.type)layout();if(i==el.rem){if(!i.checked){clearTimeout(pT);store.del(KEY)}}render()})});
 
-
-/* ---------- Premium sound (synthesised, no audio files) ---------- */
+/* ---------- Premium sound ---------- */
 let AC=null,OUT=null;const soundOn=()=>store.get("dupi.snd")!=="0";
 function ac(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();const m=AC.createGain();m.gain.value=.9;const cp=AC.createDynamicsCompressor(),dl=AC.createDelay(.5),fb=AC.createGain(),wet=AC.createGain();dl.delayTime.value=.14;fb.gain.value=.3;wet.gain.value=.25;m.connect(cp);m.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(cp);cp.connect(AC.destination);OUT=m}if(AC.state==="suspended")AC.resume();return AC}catch{return null}}
 function tone(c,f,t,d,v,ty){const o=c.createOscillator(),g=c.createGain();o.type=ty||"sine";o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(OUT);o.start(t);o.stop(t+d+.05)}
@@ -422,7 +655,8 @@ function playSound(k){if(!soundOn())return;const c=ac();if(!c)return;const t=c.c
 addEventListener("pointerdown",()=>ac(),{once:true,passive:true});
 const sb=$("snd"),syncSnd=()=>{const on=soundOn();sb.textContent=on?"🔔":"🔕";sb.setAttribute("aria-pressed",String(on));sb.setAttribute("aria-label",on?"Sounds on":"Sounds off")};
 sb.addEventListener("click",()=>{store.set("dupi.snd",soundOn()?"0":"1");syncSnd();if(soundOn())playSound("tick");toast(soundOn()?"🔔 Sounds on":"🔕 Sounds muted")});syncSnd();
-/* ---------- Credit Card QR (bank UPI handles) ---------- */
+
+/* ---------- Credit Card QR ---------- */
 const BANKS=[
  {id:"axis",n:"Axis Bank",s:"Axis",cn:"Axis Bank Credit Card",t:"mob4",any:1,f:"cc.91 + mobile + last 4 digits @axisbank",mk:(m,l)=>"cc.91"+m+l+"@axisbank"},
  {id:"icici",n:"ICICI Bank",s:"ICICI",cn:"ICICI Bank Credit Card",t:"mob4",any:1,f:"ccpay. + mobile + last 4 digits @icici",fp:"ccpay. + card number @icici",mk:(m,l)=>"ccpay."+m+l+"@icici",mkp:p=>"ccpay."+p+"@icici"},
@@ -432,7 +666,7 @@ const BANKS=[
  {id:"amex",n:"American Express",s:"Amex",cn:"American Express Card",t:"pan",any:1,f:"aebc + card number @sc",mk:p=>"aebc"+p+"@sc"}];
 let mode=store.get("dupi.mode")==="cc"?"cc":"upi",bank=store.get("dupi.bank"),iv=store.get("dupi.iv")==="p"?"p":"m",RS=store.get("dupi.rs")==="1";
 if(!BANKS.some(b=>b.id===bank))bank="axis";
-const BG={};try{for(const k in(window.BANK_LOGOS||{})){const L=window.BANK_LOGOS[k],i=new Image();BG[k]={i,w:L.w,h:L.h,ok:0};i.onload=()=>{BG[k].ok=1;if(cur)render()};i.src=L.src}}catch{}
+const BG={};try{for(const k in(window.BANK_LOGOS||{})){const L=window.BANK_LOGOS[k],i=new Image();BG[k]={i,w:L.w,h:L.h,ok:0};i.onload=()=>{BG[k].ok=1;if(cur)render();if(typeof redrawModal==="function")redrawModal()};i.src=L.src}}catch{}
 const luhn=s=>{let t=0,alt=false;for(let i=s.length-1;i>=0;i--){let n=+s[i];if(alt){n*=2;if(n>9)n-=9}t+=n;alt=!alt}return t%10===0};
 const fmtPan=(d,amex)=>amex?d.replace(/^(\d{0,4})(\d{0,6})(\d{0,5}).*$/,(m,a,b,c)=>[a,b,c].filter(Boolean).join(" ")):d.replace(/(\d{4})(?=\d)/g,"$1 ");
 function fmtField(i){const pos=i.selectionStart==null?i.value.length:i.selectionStart,n=i.value.slice(0,pos).replace(/\D/g,"").length,am=bank==="amex",d=i.value.replace(/\D/g,"").slice(0,am?15:16);i.value=fmtPan(d,am);
@@ -479,13 +713,56 @@ function setBank(id){if(id===bank){centerBank(true);return}
  const am=id==="amex";el.ccnum.value=fmtPan(old.slice(0,am?15:16),am);if(old.length>=15)el.cc4.value=old.slice(-4);
  layout();centerBank(true);render()}
 document.querySelectorAll("#iv button").forEach(b=>b.addEventListener("click",()=>{iv=b.dataset.v;store.set("dupi.iv",iv);buzz();layout();render()}));
-function setMode(m){if(m===mode)return;mode=m;store.set("dupi.mode",m);buzz();playSound("tick");layout();const s=$(m==="cc"?"sec-cc":"sec-upi");s.classList.remove("swap");void s.offsetWidth;s.classList.add("swap");if(m==="cc")requestAnimationFrame(()=>{centerBank();railFades()});render()}
-document.querySelectorAll("#modes button").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));
-$("modes").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();setMode(mode==="upi"?"cc":"upi");$("modes").querySelector('[aria-selected=true]').focus()}});
 addEventListener("resize",()=>railFades());
 $("showid").checked=true;store.del("dupi.showid");store.del("dupi.logoc");$("showid").addEventListener("change",()=>{render();drawNow()});
 
-/* ---------- Upload existing QR → auto-fill ---------- */
+/* ---------- Bottom Pill Navigation ---------- */
+const dock=$("dock");
+function setTab(tab,opts){
+ opts=opts||{};
+ const prev=activeTab;
+ activeTab=tab;
+ if(tab==="upi"||tab==="cc"){
+  lastGenTab=tab;
+  const modeChanged=mode!==tab;
+  mode=tab;
+  store.set("dupi.mode",mode);
+  if(modeChanged&&!opts.keepEdit)setEditTarget(null);
+ }
+ $("editor").classList.toggle("hide",tab==="lib");
+ $("library").classList.toggle("hide",tab!=="lib");
+ $("how-details").classList.toggle("hide",tab==="lib");
+ dock.dataset.tab=tab;
+ dock.querySelectorAll("button[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===tab)));
+ if(!opts.silent&&prev!==tab){buzz();playSound("tick")}
+ layout();
+ if(tab==="lib"){
+  $("library").classList.remove("swap");void $("library").offsetWidth;$("library").classList.add("swap");
+  renderLibrary();
+ }else{
+  const s=$(tab==="cc"?"sec-cc":"sec-upi");
+  if(prev!==tab){s.classList.remove("swap");void s.offsetWidth;s.classList.add("swap")}
+  if(tab==="cc")requestAnimationFrame(()=>{centerBank();railFades()});
+  render();
+ }
+ if(opts.scrollTop!==false)scrollTo({top:0,behavior:opts.instant?"auto":"smooth"});
+}
+dock.querySelectorAll("button[data-tab]").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+dock.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();const ord=["upi","cc","lib"],next=ord[(ord.indexOf(activeTab)+(e.key==="ArrowRight"?1:-1)+ord.length)%ord.length];setTab(next);dock.querySelector('[data-tab="'+next+'"]').focus()});
+
+// Hide floating dock gracefully while typing in an input on mobile / small viewports
+{let kbT=0;
+ const updKb=()=>{
+  const ae=document.activeElement,isInp=ae&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)&&ae.type!=="checkbox";
+  const vv=window.visualViewport,shrunk=vv&&window.innerHeight-vv.height>130;
+  document.body.classList.toggle("kb-open",!!(shrunk||(isInp&&matchMedia("(pointer:coarse)").matches)));
+ };
+ addEventListener("focusin",()=>{clearTimeout(kbT);kbT=setTimeout(updKb,40)});
+ addEventListener("focusout",()=>{clearTimeout(kbT);kbT=setTimeout(updKb,120)});
+ if(window.visualViewport)window.visualViewport.addEventListener("resize",updKb);
+}
+
+/* ---------- QR Upload / Read ---------- */
 const VPA_X=/^[a-zA-Z0-9._-]{2,64}@[a-zA-Z][a-zA-Z0-9.]{1,40}$/;
 function tlv(s){const o=[];let i=0;while(i+4<=s.length){const g=s.slice(i,i+2),n=+s.slice(i+2,i+4);if(!/^\d{2}$/.test(g)||!/^\d{2}$/.test(s.slice(i+2,i+4))||i+4+n>s.length)break;o.push([g,s.slice(i+4,i+4+n)]);i+=4+n}return o}
 function parsePay(raw){
@@ -502,44 +779,49 @@ async function readQR(file){
   const d=x.getImageData(0,0,w,h),r=window.jsQR&&window.jsQR(d.data,w,h,{inversionAttempts:"attemptBoth"});if(r&&r.data)return r.data;await new Promise(f=>setTimeout(f))}
  if("BarcodeDetector"in window){try{const r=await new BarcodeDetector({formats:["qr_code"]}).detect(bmp);if(r[0]&&r[0].rawValue)return r[0].rawValue}catch{}}
  return null}
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
 async function handleFile(f){
- const ups=[...document.querySelectorAll(".ea")],err=$("e-qr"),fail=m=>{err.textContent=m;playSound("err")},busy=(on,t)=>ups.forEach(u=>{u.classList.toggle("busy",on);u.querySelector(".t").textContent=t});err.textContent="";if(!f)return;
+ const ups=[...document.querySelectorAll(".ea")],err=$("e-qr"),fail=m=>{if(qrTarget==="library"){toast(m)}else err.textContent=m;playSound("err")},busy=(on,t)=>ups.forEach(u=>{u.classList.toggle("busy",on);u.querySelector(".t").textContent=t});
+ err.textContent="";if(!f)return;
  if(!/^image\//.test(f.type)&&!/\.(png|jpe?g|webp|gif|bmp)$/i.test(f.name)){fail("❌ Please choose an image file.");return}
  if(f.size>20e6){fail("❌ Image is too large (max 20 MB).");return}
- busy(true,"Reading…");
+ busy(true,"Reading…");if(qrTarget==="library")toast("🔍 Scanning QR image…");
  await new Promise(r=>setTimeout(r,60));
  try{const raw=await readQR(f);
   if(!raw)fail("❌ No QR code found. Use a sharp, well-lit image with the full QR visible.");
-  else{const p=parsePay(raw);if(!p||!p.vpa)fail("❌ This QR has no UPI payment address. Upload a UPI / BHIM / Bharat QR.");else applyPay(p)}}
+  else{const p=parsePay(raw);if(!p||!p.vpa)fail("❌ This QR has no UPI payment address. Upload a UPI / BHIM / Bharat QR.");
+   else if(qrTarget==="library")openSaveModalFromParsed(p);
+   else applyPay(p)}}
  catch{fail("❌ Couldn't open this image. Try a PNG or JPG.")}
- busy(false,"Upload QR")}
-function applyPay(p,src){$("showid").checked=true;const W=src=="paste"?"Payment link":"QR";
- const a=p.am.replace(/,/g,""),amOk=/^\d{1,8}(\.\d{1,2})?$/.test(a)&&+a>0,cv=ccFromVpa(p.vpa);let shown,label,miss;
- if(cv){const B=BANKS.find(b=>b.id===cv.bank);mode="cc";bank=cv.bank;if(cv.iv)iv=cv.iv;store.set("dupi.mode","cc");store.set("dupi.bank",bank);
+ qrTarget="editor";busy(false,"Upload QR")}
+
+function applyPay(p,src){setEditTarget(null);$("showid").checked=true;const W=src=="paste"?"Payment link":"QR";
+ const a=p.am.replace(/,/g,""),amOk=/^\d{1,8}(\.\d{1,2})?$/.test(a)&&+a>0,cv=ccFromVpa(p.vpa);let shown,miss;
+ if(cv){const B=BANKS.find(b=>b.id===cv.bank);setTab("cc",{silent:true,scrollTop:false,keepEdit:true});bank=cv.bank;if(cv.iv)iv=cv.iv;store.set("dupi.bank",bank);
   el.ccnum.value=cv.pan?fmtPan(cv.pan,B.id==="amex"):"";el.ccmob.value=cv.mob||"";el.cc4.value=cv.l4||(cv.pan?cv.pan.slice(-4):"");el.name.value=(p.name||"").slice(0,50);
   el.amt.value=amOk?a:"";el.note.value=p.note.slice(0,50);layout();centerBank();["ccnum","ccmob","cc4","name","amt","note"].forEach(k=>el[k].dataset.d="1");render();
-  shown="💳 "+esc(B.n)+" card •••• "+esc(cv.l4||cv.pan.slice(-4));label="card QR";miss=false}
- else{mode="upi";store.set("dupi.mode","upi");el.type.value="vpa";layout();el.vpa.value=p.vpa.slice(0,100);el.name.value=p.name.slice(0,50);el.amt.value=amOk?a:"";el.note.value=p.note.slice(0,50);
-  ["vpa","name","amt","note"].forEach(k=>el[k].dataset.d="1");render();miss=!p.name;shown=(p.name?"🏪 "+esc(p.name)+"<br>":"")+"📲 "+esc(p.vpa);label="QR"}
+  shown="💳 "+esc(B.n)+" card •••• "+esc(cv.l4||cv.pan.slice(-4));miss=false}
+ else{setTab("upi",{silent:true,scrollTop:false,keepEdit:true});el.type.value="vpa";layout();el.vpa.value=p.vpa.slice(0,100);el.name.value=p.name.slice(0,50);el.amt.value=amOk?a:"";el.note.value=p.note.slice(0,50);
+  ["vpa","name","amt","note"].forEach(k=>el[k].dataset.d="1");render();miss=!p.name;shown=(p.name?"🏪 "+esc(p.name)+"<br>":"")+"📲 "+esc(p.vpa)}
  const q=$("qrsum");q.className="qrsum"+(miss?" warn":"");
- q.innerHTML="<b>"+(miss?"⚠️ "+W+" read – please add the payee name":"✅ "+(cv?"Credit card ":"")+W+" read successfully")+"</b>"+shown+"<br>"+(amOk?"💰 ₹"+esc(a):"💰 No amount found – add one below if you like")+"<br>"+(p.note?"📝 "+esc(p.note):"📝 No note found")+(cv&&cv.pan?"<br>🔒 Full card number stays on this device and is never saved.":"")+'<br><button type="button" id="again">📷 Upload another QR</button>';
- $("again").onclick=()=>{ac();$("qrfile").click()};
+ q.innerHTML="<b>"+(miss?"⚠️ "+W+" read – please add the payee name":"✅ "+(cv?"Credit card ":"")+W+" read successfully")+"</b>"+shown+"<br>"+(amOk?"💰 ₹"+esc(a):"💰 No amount found – add one below if you like")+"<br>"+(p.note?"📝 "+esc(p.note):"📝 No note found")+(cv&&cv.pan?"<br>🔒 Full card number stays on this device and is never saved.":"")+'<div class="qrsum-acts"><button type="button" id="again">📷 Upload another QR</button><button type="button" id="qrsave">⭐ Save to Library</button></div>';
+ $("again").onclick=()=>{ac();qrTarget="editor";$("qrfile").click()};
+ $("qrsave").onclick=()=>{if(cur)saveCurrentToLibrary(false);else{el.name.focus();toast("⚠️ Enter payee name first")}};
  toast(miss?"⚠️ Add the payee name":"✅ "+W+" read – dynamic QR ready");buzz();try{navigator.vibrate&&navigator.vibrate([20,50,30])}catch{}playSound("ok");
  if(miss)el.name.focus();else if(matchMedia("(max-width:820px)").matches)setTimeout(()=>$("cv").scrollIntoView({behavior:"smooth",block:"center"}),350)}
+
 const qf=$("qrfile");
-document.querySelectorAll(".ea").forEach(b=>b.addEventListener("click",()=>{ac();qf.click()}));
+document.querySelectorAll(".ea").forEach(b=>b.addEventListener("click",()=>{ac();qrTarget="editor";qf.click()}));
 qf.addEventListener("change",()=>{const f=qf.files[0];qf.value="";handleFile(f)});
-const card=document.querySelector("main .card");
-["dragenter","dragover"].forEach(v=>card.addEventListener(v,e=>{if([...(e.dataTransfer&&e.dataTransfer.types||[])].includes("Files")){e.preventDefault();card.classList.add("drag")}}));
-["dragleave","drop"].forEach(v=>card.addEventListener(v,e=>{e.preventDefault();card.classList.remove("drag")}));
-card.addEventListener("drop",e=>handleFile(e.dataTransfer.files[0]));
-addEventListener("paste",e=>{const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(i=>i.type.startsWith("image/"));if(it){e.preventDefault();handleFile(it.getAsFile())}});
+["dragenter","dragover"].forEach(v=>document.body.addEventListener(v,e=>{if([...(e.dataTransfer&&e.dataTransfer.types||[])].includes("Files")){e.preventDefault();document.querySelector("main .card").classList.add("drag")}}));
+["dragleave","drop"].forEach(v=>document.body.addEventListener(v,e=>{e.preventDefault();document.querySelector("main .card").classList.remove("drag")}));
+document.body.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(!f)return;qrTarget=activeTab==="lib"?"library":"editor";handleFile(f)});
+addEventListener("paste",e=>{const it=[...(e.clipboardData&&e.clipboardData.items||[])].find(i=>i.type.startsWith("image/"));if(it){e.preventDefault();qrTarget=activeTab==="lib"?"library":"editor";handleFile(it.getAsFile())}});
 const PASTE={ccnum:t=>fmtPan(t.replace(/\D/g,"").slice(0,bank==="amex"?15:16),bank==="amex"),ccmob:t=>t.replace(/\D/g,"").slice(-10),cc4:t=>t.replace(/\D/g,"").slice(-4),vpa:t=>t.replace(/\s+/g,""),mob:t=>t.replace(/\D/g,"").slice(-10),acc:t=>t.replace(/\D/g,"").slice(0,18),ifsc:t=>t.replace(/\s+/g,"").toUpperCase().slice(0,11),aad:t=>t.replace(/\D/g,"").slice(0,12)};
 async function doPaste(k){ac();
  const c=navigator.clipboard;if(!APP&&(!c||!c.readText)){toast("📋 Long-press the field to paste");return}
  try{
-  if(!APP&&c.read){try{for(const it of await c.read()){const ty=it.types.find(x=>x.startsWith("image/"));if(ty){handleFile(new File([await it.getType(ty)],"clipboard.png",{type:ty}));return}}}catch{}}
+  if(!APP&&c.read){try{for(const it of await c.read()){const ty=it.types.find(x=>x.startsWith("image/"));if(ty){qrTarget="editor";handleFile(new File([await it.getType(ty)],"clipboard.png",{type:ty}));return}}}catch{}}
   const t=APP&&APP.readClipboard?String(APP.readClipboard()||"").trim():((await c.readText())||"").trim();
   if(!t){toast("📋 Clipboard is empty");return}
   const p=parsePay(t)||(ccFromVpa(t.split(/\s+/)[0])?{vpa:t.split(/\s+/)[0],name:"",am:"",note:""}:null);if(p&&p.vpa){applyPay(p,"paste");return}
@@ -547,8 +829,7 @@ async function doPaste(k){ac();
  }catch{toast("📋 Allow clipboard access, or long-press the field to paste")}}
 document.querySelectorAll(".pst").forEach(b=>b.addEventListener("click",()=>doPaste(b.dataset.for)));
 
-
-/* ---------- Productivity extras ---------- */
+/* ---------- Card designs, gestures, chips, clear ---------- */
 const ORDER=["emerald","midnight","tricolor"],DN={emerald:"Emerald Aurora",midnight:"Midnight Gold",tricolor:"Bharat Tricolor"};let SW=store.get("dupi.sw")==="1";
 function syncDesign(){document.querySelectorAll(".dots button").forEach(b=>b.setAttribute("aria-selected",b.dataset.d==design?"true":"false"));$("dname").textContent=mode==="cc"&&design==="emerald"?"Sapphire Aurora":DN[design]}
 function setDesign(d,dir){if(d===design||!THEMES[d])return;const c=$("cv");design=d;store.set("dupi.design",design);syncDesign();buzz();
@@ -573,49 +854,595 @@ const endDrag=()=>{if(!drag)return;drag=false;setTimeout(()=>{cvEl.style.willCha
  else if(lock==="x"){cvEl.style.transition="transform .45s var(--ease),opacity .3s";cvEl.style.transform="";cvEl.style.opacity="1"}lock=null};
 stage.addEventListener("pointerup",endDrag);stage.addEventListener("pointercancel",endDrag);
 stage.addEventListener("pointerleave",e=>{tilt.style.transform="";gl.style.opacity="0";if(e.pointerType=="mouse")endDrag()});
-document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{el.amt.value=el.amt.value.replace(/,/g,"")===b.dataset.v?"":b.dataset.v;el.amt.dataset.d="1";el.amt.dispatchEvent(new Event("input",{bubbles:true}));buzz()}));
+document.querySelectorAll("#editor .chip").forEach(b=>b.addEventListener("click",()=>{el.amt.value=el.amt.value.replace(/,/g,"")===b.dataset.v?"":b.dataset.v;el.amt.dataset.d="1";el.amt.dispatchEvent(new Event("input",{bubbles:true}));buzz()}));
 const HANDLES=["okaxis","oksbi","okhdfcbank","okicici","ybl","ibl","axl","paytm","upi","apl","sbi","icici","hdfcbank","axisbank","pnb","kotak","indus","federal","airtel","jio","freecharge","barodampay","unionbank","postbank"];
 el.vpa.addEventListener("input",()=>{const v=el.vpa.value.trim(),i=v.indexOf("@"),dl=$("hl");dl.innerHTML="";if(v.length<2)return;const u=i<0?v:v.slice(0,i),p=i<0?"":v.slice(i+1).toLowerCase();if(!u)return;HANDLES.filter(k=>k.startsWith(p)&&k!==p).slice(0,8).forEach(k=>{const o=document.createElement("option");o.value=u+"@"+k;dl.append(o)})});
-$("clr").addEventListener("click",()=>{$("showid").checked=true;
+
+function clearEditor(opts){
+ opts=opts||{};
+ setEditTarget(null);$("showid").checked=true;
  const snap={...Object.fromEntries(Object.keys(el).filter(k=>k!="rem").map(k=>[k,el[k].value]))};
  Object.keys(el).forEach(k=>{if(k=="rem")return;if(k=="type")el[k].value="vpa";else if(k=="hnd")el[k].selectedIndex=0;else el[k].value="";if(el[k].dataset)el[k].dataset.d=""});
- $("qrsum").classList.add("hide");$("e-qr").textContent="";layout();render();el.name.focus();buzz();
- toast("🧹 Cleared – ready for a new QR",{label:"↩ Undo",fn:()=>{for(const k in snap)el[k].value=snap[k];layout();render()}})});
-const SK="dupi.saved",getSaved=()=>{try{return JSON.parse(store.get(SK)||"[]")}catch{return[]}};
-const sLabel=s=>s.m==="cc"?"💳 "+((BANKS.find(b=>b.id===s.b)||{s:"Card"}).s)+" ••"+s.l4+(s.am?" · ₹"+s.am:""):"🏪 "+s.name+(s.am?" · ₹"+s.am:"");
-function loadSaved(s){$("showid").checked=true;
- if(THEMES[s.d]){design=s.d;syncDesign()}
- if(s.m==="cc"){mode="cc";bank=BANKS.some(b=>b.id===s.b)?s.b:"axis";iv=s.iv==="p"?"p":"m";store.set("dupi.mode","cc");store.set("dupi.bank",bank);
-  el.name.value=s.name||"";el.amt.value=s.am||"";el.note.value=s.note||"";el.ccnum.value="";el.ccmob.value=s.mob||"";el.cc4.value=s.l4||"";layout();centerBank();render();
-  const B=BANKS.find(b=>b.id===bank);if(B.t==="pan"||iv==="p"){el.ccnum.focus();toast("🔒 Enter the full card number – it's never saved")}else toast("⭐ Loaded "+sLabel(s).slice(3))}
- else{mode="upi";store.set("dupi.mode","upi");el.type.value="vpa";layout();el.vpa.value=s.vpa;el.name.value=s.name;el.amt.value=s.am||"";el.note.value=s.note||"";["vpa","name"].forEach(k=>el[k].dataset.d="1");render();toast("⭐ Loaded "+s.name)}
- buzz()}
-function renderSaved(){const a=getSaved(),box=$("saved"),l=$("sl");box.classList.toggle("hide",!a.length);l.textContent="";
- a.forEach((s,i)=>{const c=document.createElement("span");c.className="sv";const b=document.createElement("button");b.type="button";b.textContent=sLabel(s);b.onclick=()=>loadSaved(s);
-  const x=document.createElement("button");x.type="button";x.className="x";x.textContent="✕";x.setAttribute("aria-label","Remove saved QR");x.onclick=()=>{const n=getSaved();n.splice(i,1);store.set(SK,JSON.stringify(n));renderSaved()};c.append(b,x);l.append(c)})}
-$("b-save").addEventListener("click",()=>{if(!cur)return;const r=cur.r;let it;
- if(r.cc){const B=r.cc.b;it={m:"cc",b:B.id,iv:B.id==="icici"?iv:"m",mob:r.cc.pan?"":el.ccmob.value,l4:r.cc.l4,name:r.cc.own,am:r.am,note:r.note,d:design}}
- else{if(/@aadhaar\.npci$/i.test(r.vpa)){toast("🔒 Aadhaar-based QRs aren't saved");return}it={name:r.name,vpa:r.vpa,am:r.am,note:r.note,d:design}}
+ $("qrsum").classList.add("hide");$("e-qr").textContent="";layout();render();
+ if(!opts.silent){el.name.focus();buzz();toast("🧹 Cleared – ready for a new QR",{label:"↩ Undo",fn:()=>{for(const k in snap)el[k].value=snap[k];layout();render()}})}
+}
+$("clr").addEventListener("click",()=>clearEditor());
+
+/* ---------- QR Library: Storage, Direct Actions, Edit, Preview, Backup ---------- */
+let libFilter="all",libTag="",libSort="recent",libQuery="";
+let qmItem=null,qmDesign="emerald",qmAmt="",smDraft=null,actItemId=null;
+
+function normalizeSavedItem(raw){
+ if(!raw||typeof raw!=="object")return null;
+ const isCC=raw.m==="cc";
+ if(isCC){
+  const B=BANKS.find(b=>b.id===raw.b)||BANKS[0];
+  const ivv=raw.iv==="p"?"p":"m";
+  const mob=String(raw.mob||"").replace(/\D/g,"").slice(-10);
+  const l4=String(raw.l4||"").replace(/\D/g,"").slice(-4);
+  if(B.t==="mob4"&&!(B.id==="icici"&&ivv==="p")&&(!/^[6-9]\d{9}$/.test(mob)||!/^\d{4}$/.test(l4)))return null;
+  if(!l4)return null;
+  const a=String(raw.am||"").replace(/,/g,"");
+  const am=/^\d{1,8}(\.\d{1,2})?$/.test(a)&&+a>0?(+a).toFixed(2):"";
+  return{id:String(raw.id||uid()),m:"cc",b:B.id,iv:B.id==="icici"?ivv:"m",mob,l4,name:clean(raw.name||"").slice(0,50),am,note:clean(raw.note||"").slice(0,50),d:THEMES[raw.d]?raw.d:"emerald",show:raw.show!==false,tag:clean(raw.tag||"").slice(0,20),fav:!!raw.fav,uses:+raw.uses||0,createdAt:+raw.createdAt||Date.now(),updatedAt:+raw.updatedAt||+raw.createdAt||Date.now(),lastUsed:+raw.lastUsed||0};
+ }
+ const vpa=String(raw.vpa||"").trim();
+ if(!VPA_X.test(vpa)||/@aadhaar\.npci$/i.test(vpa))return null;
+ const name=clean(raw.name||"").slice(0,50);if(!name)return null;
+ const a=String(raw.am||"").replace(/,/g,"");
+ const am=/^\d{1,8}(\.\d{1,2})?$/.test(a)&&+a>0?(+a).toFixed(2):"";
+ const t=["vpa","mob","bank"].includes(raw.t)?raw.t:"vpa";
+ return{id:String(raw.id||uid()),m:"upi",t,vpa:vpa.slice(0,100),mob:t==="mob"?String(raw.mob||"").replace(/\D/g,"").slice(-10):"",hnd:t==="mob"?String(raw.hnd||"@ybl"):"",acc:t==="bank"?String(raw.acc||"").replace(/\D/g,"").slice(0,18):"",ifsc:t==="bank"?clean(raw.ifsc||"").toUpperCase().slice(0,11):"",name,am,note:clean(raw.note||"").slice(0,50),d:THEMES[raw.d]?raw.d:"emerald",show:raw.show!==false,tag:clean(raw.tag||"").slice(0,20),fav:!!raw.fav,uses:+raw.uses||0,createdAt:+raw.createdAt||Date.now(),updatedAt:+raw.updatedAt||+raw.createdAt||Date.now(),lastUsed:+raw.lastUsed||0};
+}
+
+function getSaved(){
+ try{
+  const raw=JSON.parse(store.get(SK)||"[]");
+  if(!Array.isArray(raw))return[];
+  let changed=false;
+  const out=[];
+  for(const r of raw){const n=normalizeSavedItem(r);if(n){if(!r.id)changed=true;out.push(n)}else changed=true}
+  if(changed)store.set(SK,JSON.stringify(out));
+  return out;
+ }catch{return[]}
+}
+function putSaved(arr){
+ const sliced=arr.slice(0,100);
+ if(!store.set(SK,JSON.stringify(sliced))){toast("⚠️ Device storage is full – delete unused QRs or export a backup");return false}
+ syncCounts();return true;
+}
+function syncCounts(){
+ const a=getSaved(),c=$("lib-cnt");
+ if(c){c.textContent=String(a.length);c.classList.toggle("hide",!a.length)}
+ renderQuickSaved(a);
+}
+
+const needsPan=s=>{if(s.m!=="cc")return false;const B=BANKS.find(b=>b.id===s.b)||BANKS[0];return B.t==="pan"||(B.id==="icici"&&s.iv==="p")};
+const savedVpa=s=>{if(needsPan(s))return"";if(s.m!=="cc")return s.vpa;const B=BANKS.find(b=>b.id===s.b)||BANKS[0];return B.mk(s.mob,s.l4)};
+const savedTitle=s=>s.m==="cc"?(s.name||(BANKS.find(b=>b.id===s.b)||{cn:"Credit Card"}).cn):s.name;
+const sLabel=s=>s.m==="cc"?"💳 "+(s.name?s.name+" · ":"")+((BANKS.find(b=>b.id===s.b)||{s:"Card"}).s)+" ••"+s.l4+(s.am?" · ₹"+s.am:""):"🏪 "+s.name+(s.am?" · ₹"+s.am:"");
+
+function savedToRecord(s,amtOverride){
+ if(needsPan(s))return null;
+ const vpa=savedVpa(s);
+ const amRaw=amtOverride!==undefined?String(amtOverride).replace(/,/g,"").trim():s.am;
+ const am=/^\d{1,8}(\.\d{1,2})?$/.test(amRaw)&&+amRaw>0?(+amRaw).toFixed(2):"";
+ if(s.m==="cc"){
+  const B=BANKS.find(b=>b.id===s.b)||BANKS[0];
+  return{name:s.name||B.cn,vpa,am,note:s.note||"",ok:true,show:s.show!==false,t:"cc",cc:{b:B,l4:s.l4,warn:"",pan:false,own:s.name||"",show:s.show!==false}};
+ }
+ return{name:s.name,vpa,am,note:s.note||"",ok:true,show:s.show!==false,t:"vpa"};
+}
+
+function recordUsage(id){
+ const a=getSaved(),i=a.findIndex(x=>x.id===id);
+ if(i<0)return;
+ a[i].uses=(a[i].uses||0)+1;a[i].lastUsed=Date.now();
+ putSaved(a);
+}
+
+async function exportSavedJpg(s,amtOverride,designOverride){
+ const r=savedToRecord(s,amtOverride);if(!r)return null;
+ await fontsP;
+ const c=document.createElement("canvas");c.width=1080;c.height=1700;
+ renderCardToCanvas(c,qrOf(uriOf(r),"M"),r,designOverride||s.d||"emerald");
+ return new Promise(res=>c.toBlob(res,"image/jpeg",.95));
+}
+
+async function directDownloadJpg(s,amtOverride,designOverride){
+ if(needsPan(s)){openInEditor(s.id,true);return}
+ const r=savedToRecord(s,amtOverride);
+ toast("⏳ Generating JPG…");
+ const blob=await exportSavedJpg(s,amtOverride,designOverride);
+ if(!blob){toast("Could not generate image");return}
+ save(blob,slugOfRecord(r)+".jpg");
+ recordUsage(s.id);buzz();playSound("tick");
+ toast("📥 JPG saved to your device");
+ if(activeTab==="lib")renderLibrary();
+}
+
+async function directShareItem(s,amtOverride,designOverride){
+ if(needsPan(s)){openInEditor(s.id,true);return}
+ const r=savedToRecord(s,amtOverride);
+ toast("⏳ Preparing share card…");
+ try{
+  const blob=await exportSavedJpg(s,amtOverride,designOverride);
+  if(!blob){toast("Could not prepare card");return}
+  await shareRecord(r,blob,slugOfRecord(r)+".jpg");
+  recordUsage(s.id);buzz();
+  if(activeTab==="lib")renderLibrary();
+ }catch(e){if(e&&e.name!="AbortError")toast("Could not share")}
+}
+
+function directDownloadSvg(s,amtOverride){
+ if(needsPan(s)){openInEditor(s.id,true);return}
+ const r=savedToRecord(s,amtOverride);
+ save(new Blob([svgOf(qrOf(uriOf(r),"M"))],{type:"image/svg+xml"}),slugOfRecord(r)+".svg");
+ recordUsage(s.id);buzz();playSound("tick");toast("🧩 SVG downloaded");
+ if(activeTab==="lib")renderLibrary();
+}
+
+function directOpenUpi(s,amtOverride){
+ if(needsPan(s)){openInEditor(s.id,true);return}
+ const u=uriOf(savedToRecord(s,amtOverride));
+ buzz();recordUsage(s.id);
+ if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){toast("🚀 Opening your UPI app…");location.href=u}
+ else toast("📱 Open on your phone, or preview & scan the QR");
+ if(activeTab==="lib")renderLibrary();
+}
+
+function setEditTarget(s){
+ editingId=s?s.id:null;
+ const eb=$("edit-bar"),snw=$("b-snew-w"),bs=$("b-save");
+ if(s){
+  eb.classList.remove("hide");$("edit-name").textContent=savedTitle(s);
+  snw.classList.remove("hide");bs.textContent="💾 Update Library";
+ }else{
+  eb.classList.add("hide");snw.classList.add("hide");bs.textContent="⭐ Save to Library";
+ }
+}
+
+function buildItemFromEditor(keepMeta){
+ if(!cur)return null;
+ const r=cur.r;
+ const existing=keepMeta&&editingId?getSaved().find(x=>x.id===editingId):null;
+ const baseMeta=existing?{id:existing.id,tag:existing.tag||"",fav:!!existing.fav,uses:existing.uses||0,createdAt:existing.createdAt||Date.now(),updatedAt:Date.now(),lastUsed:existing.lastUsed||0}:{id:uid(),tag:"",fav:false,uses:0,createdAt:Date.now(),updatedAt:Date.now(),lastUsed:0};
+ if(r.cc){
+  const B=r.cc.b;
+  return{...baseMeta,m:"cc",b:B.id,iv:B.id==="icici"?iv:"m",mob:r.cc.pan?"":el.ccmob.value.trim(),l4:r.cc.l4,name:r.cc.own,am:r.am,note:r.note,d:design,show:r.show!==false};
+ }
+ if(/@aadhaar\.npci$/i.test(r.vpa)){toast("🔒 Aadhaar-based QRs aren't saved");return null}
+ const t=el.type.value==="mob"||el.type.value==="bank"?el.type.value:"vpa";
+ return{...baseMeta,m:"upi",t,vpa:r.vpa,mob:t==="mob"?el.mob.value.trim():"",hnd:t==="mob"?el.hnd.value:"",acc:t==="bank"?el.acc.value.trim():"",ifsc:t==="bank"?el.ifsc.value.trim().toUpperCase():"",name:r.name,am:r.am,note:r.note,d:design,show:r.show!==false};
+}
+
+function upsertSaved(it,asNew){
+ const a=getSaved();
+ if(!asNew&&it.id){
+  const idx=a.findIndex(x=>x.id===it.id);
+  if(idx>=0){a[idx]=it;if(putSaved(a)){return it}return null}
+ }
  const key=o=>JSON.stringify([o.m,o.b,o.iv,o.mob,o.l4,o.name,o.vpa,o.am,o.note]);
- const a=getSaved().filter(s=>key(s)!==key(it));a.unshift(it);store.set(SK,JSON.stringify(a.slice(0,12)));renderSaved();buzz();playSound("tick");toast("⭐ Saved on this device")});
+ const filtered=a.filter(s=>key(s)!==key(it));
+ filtered.unshift(it);
+ if(putSaved(filtered))return it;
+ return null;
+}
+
+function saveCurrentToLibrary(asNew){
+ if(!cur)return;
+ const wasEditing=!!editingId;
+ const it=buildItemFromEditor(!asNew);
+ if(!it)return;
+ if(asNew)it.id=uid();
+ const saved=upsertSaved(it,asNew);
+ if(!saved)return;
+ if(wasEditing&&!asNew)setEditTarget(saved);
+ else if(asNew)setEditTarget(null);
+ buzz();playSound("tick");
+ toast(asNew?"📑 Saved new copy to Library":wasEditing?"💾 Updated in Library":"⭐ Saved to Library",{label:"Open Library",fn:()=>setTab("lib")});
+}
+
+$("b-save").addEventListener("click",()=>saveCurrentToLibrary(false));
+$("b-save-new").addEventListener("click",()=>saveCurrentToLibrary(true));
+$("edit-upd").addEventListener("click",()=>saveCurrentToLibrary(false));
+$("edit-new").addEventListener("click",()=>saveCurrentToLibrary(true));
+$("edit-exit").addEventListener("click",()=>{setEditTarget(null);toast("Exited Library edit mode")});
+$("open-lib-btn").addEventListener("click",()=>setTab("lib"));
+
+function openInEditor(id,panPrompt){
+ const s=getSaved().find(x=>x.id===id);if(!s)return;
+ $("showid").checked=s.show!==false;
+ if(THEMES[s.d]){design=s.d;store.set("dupi.design",design);syncDesign()}
+ setEditTarget(s);
+ if(s.m==="cc"){
+  setTab("cc",{silent:true,keepEdit:true});
+  bank=BANKS.some(b=>b.id===s.b)?s.b:"axis";iv=s.iv==="p"?"p":"m";store.set("dupi.bank",bank);store.set("dupi.iv",iv);
+  el.name.value=s.name||"";el.amt.value=s.am||"";el.note.value=s.note||"";el.ccnum.value="";el.ccmob.value=s.mob||"";el.cc4.value=s.l4||"";
+  ["name","amt","note","ccmob","cc4"].forEach(k=>el[k].dataset.d=el[k].value?"1":"");
+  layout();centerBank();render();
+  if(needsPan(s)){el.ccnum.focus();toast(panPrompt?"🔒 Enter full card number to generate — never stored":"🔒 Enter the full card number – it's never saved")}
+  else toast("✏️ Editing "+savedTitle(s));
+ }else{
+  setTab("upi",{silent:true,keepEdit:true});
+  el.type.value=s.t==="mob"||s.t==="bank"?s.t:"vpa";layout();
+  el.vpa.value=s.vpa||"";
+  if(s.t==="mob"){el.mob.value=s.mob||"";el.hnd.value=s.hnd||"@ybl"}
+  if(s.t==="bank"){el.acc.value=s.acc||"";el.ifsc.value=s.ifsc||""}
+  el.name.value=s.name||"";el.amt.value=s.am||"";el.note.value=s.note||"";
+  ["vpa","mob","acc","ifsc","name","amt","note"].forEach(k=>el[k].dataset.d=el[k].value?"1":"");
+  render();toast("✏️ Editing "+s.name);
+ }
+ buzz();
+}
+
+function renderQuickSaved(arr){
+ const a=arr||getSaved(),box=$("saved"),l=$("sl");
+ box.classList.toggle("hide",!a.length);l.textContent="";
+ const sorted=[...a].sort((x,y)=>(y.fav?1:0)-(x.fav?1:0)||(y.updatedAt||0)-(x.updatedAt||0));
+ sorted.slice(0,4).forEach(s=>{
+  const c=document.createElement("span");c.className="sv";
+  const b=document.createElement("button");b.type="button";b.textContent=(s.fav?"★ ":"")+sLabel(s);b.onclick=()=>openInEditor(s.id,false);
+  const x=document.createElement("button");x.type="button";x.className="x";x.textContent="✕";x.setAttribute("aria-label","Remove saved QR");x.onclick=()=>deleteLibraryItem(s.id);
+  c.append(b,x);l.append(c);
+ });
+}
+
+function deleteLibraryItem(id){
+ const a=getSaved(),idx=a.findIndex(x=>x.id===id);if(idx<0)return;
+ const removed=a[idx];a.splice(idx,1);putSaved(a);
+ if(editingId===id)setEditTarget(null);
+ if(activeTab==="lib")renderLibrary();
+ toast("🗑️ Removed from Library",{label:"↩ Undo",fn:()=>{const curA=getSaved();curA.splice(Math.min(idx,curA.length),0,removed);putSaved(curA);if(activeTab==="lib")renderLibrary()}});
+}
+
+function togglePin(id){
+ const a=getSaved(),i=a.findIndex(x=>x.id===id);if(i<0)return;
+ a[i].fav=!a[i].fav;a[i].updatedAt=Date.now();putSaved(a);buzz();playSound("tick");
+ toast(a[i].fav?"★ Pinned to top":"☆ Unpinned");
+ if(activeTab==="lib")renderLibrary();
+}
+
+function cycleItemDesign(id){
+ const a=getSaved(),i=a.findIndex(x=>x.id===id);if(i<0)return;
+ const next=ORDER[(ORDER.indexOf(a[i].d||"emerald")+1)%ORDER.length];
+ a[i].d=next;a[i].updatedAt=Date.now();putSaved(a);buzz();
+ toast("🎨 Theme: "+(a[i].m==="cc"&&next==="emerald"?"Sapphire Aurora":DN[next]));
+ if(activeTab==="lib")renderLibrary();
+}
+
+function duplicateItem(id){
+ const a=getSaved(),i=a.findIndex(x=>x.id===id);if(i<0)return;
+ const copy={...a[i],id:uid(),fav:false,uses:0,createdAt:Date.now(),updatedAt:Date.now(),lastUsed:0,name:clean((a[i].name||savedTitle(a[i]))+" (Copy)").slice(0,50)};
+ a.splice(i+1,0,copy);
+ if(putSaved(a)){buzz();playSound("tick");toast("📑 Duplicated card");if(activeTab==="lib")renderLibrary()}
+}
+
+function drawMiniQr(canvas,s){
+ try{
+  const r=savedToRecord(s);if(!r)return;
+  const q=qrOf(uriOf(r),"L"),n=q.getModuleCount(),W=canvas.width,x=canvas.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,W,W);
+  const pad=6,cell=Math.max(1,Math.floor((W-pad*2)/n)),qs=cell*n,o=Math.floor((W-qs)/2);
+  x.fillStyle=s.d==="midnight"?"#0b1230":s.d==="tricolor"?"#0f172a":"#042f2e";
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect(o+j*cell,o+i*cell,cell,cell);
+ }catch{}
+}
+
+function renderLibrary(){
+ const all=getSaved();
+ const favCount=all.filter(x=>x.fav).length;
+ $("lib-sub").textContent=all.length?`${all.length} saved · ${favCount} pinned — stored privately on this device`:"Save, edit, share & download QR cards anytime";
+ const counts={all:all.length,upi:all.filter(x=>x.m==="upi").length,cc:all.filter(x=>x.m==="cc").length,fav:favCount};
+ $("lib-filters").querySelectorAll("button").forEach(b=>{
+  const f=b.dataset.f;
+  b.setAttribute("aria-pressed",String(f===libFilter));
+  const base={all:"All",upi:"UPI",cc:"Credit Card",fav:"Pinned ★"}[f];
+  b.textContent=counts[f]?`${base} (${counts[f]})`:base;
+ });
+
+ // Tag filter chips
+ const tags=[...new Set(all.map(x=>x.tag).filter(Boolean))].sort();
+ const tw=$("lib-tags");tw.innerHTML="";
+ if(tags.length){
+  tw.classList.remove("hide");
+  ["",...tags].forEach(t=>{
+   const b=document.createElement("button");b.type="button";b.className="tchip";
+   b.setAttribute("aria-pressed",String(t===libTag));
+   b.textContent=t?"#"+t:"All tags";
+   b.onclick=()=>{libTag=t;renderLibrary()};
+   tw.append(b);
+  });
+ }else{libTag="";tw.classList.add("hide")}
+
+ const ql=libQuery.trim().toLowerCase();
+ $("lib-qclr").classList.toggle("hide",!ql);
+ let list=all.filter(s=>{
+  if(libFilter==="upi"&&s.m!=="upi")return false;
+  if(libFilter==="cc"&&s.m!=="cc")return false;
+  if(libFilter==="fav"&&!s.fav)return false;
+  if(libTag&&s.tag!==libTag)return false;
+  if(ql){
+   const B=s.m==="cc"?BANKS.find(b=>b.id===s.b):null;
+   const hay=[s.name,savedVpa(s),s.note,s.tag,s.am,B?B.n:"",s.l4].join(" ").toLowerCase();
+   if(!hay.includes(ql))return false;
+  }
+  return true;
+ });
+
+ list.sort((a,b)=>{
+  if(libSort==="name")return savedTitle(a).localeCompare(savedTitle(b));
+  if(libSort==="used")return(b.uses||0)-(a.uses||0)||(b.lastUsed||0)-(a.lastUsed||0);
+  if(libSort==="amt")return(+b.am||0)-(+a.am||0)||(b.updatedAt||0)-(a.updatedAt||0);
+  return(b.fav?1:0)-(a.fav?1:0)||(b.updatedAt||0)-(a.updatedAt||0);
+ });
+
+ const grid=$("lib-grid"),em=$("lib-empty");
+ grid.textContent="";
+ if(!list.length){
+  em.classList.remove("hide");
+  const hasFilters=all.length>0;
+  $("lib-e-ico").textContent=hasFilters?"🔍":"🗂️";
+  $("lib-e-ttl").textContent=hasFilters?"No matching QR codes":"Your QR Library is empty";
+  $("lib-e-msg").textContent=hasFilters?"Try clearing the search box or switching filters.":"Save any QR code from the UPI or Credit Card tab, or import a QR image to edit, share, and download anytime.";
+  $("lib-e-new").classList.toggle("hide",hasFilters);
+  $("lib-e-scan").classList.toggle("hide",hasFilters);
+  $("lib-e-rst").classList.toggle("hide",!hasFilters);
+  return;
+ }
+ em.classList.add("hide");
+
+ list.forEach(s=>{
+  const B=s.m==="cc"?BANKS.find(b=>b.id===s.b)||BANKS[0]:null;
+  const panReq=needsPan(s);
+  const card=document.createElement("article");card.className="lib-card"+(s.fav?" fav":"");card.dataset.m=s.m;
+
+  // Header
+  const hd=document.createElement("div");hd.className="lib-chd";
+  const badges=document.createElement("div");badges.className="lib-badges";
+  const mb=document.createElement("span");mb.className="lbadge";
+  if(B&&window.BANK_LOGOS&&window.BANK_LOGOS[B.id]){const im=document.createElement("img");im.src=window.BANK_LOGOS[B.id].src;im.alt="";mb.append(im)}
+  const mbTxt=document.createElement("span");mbTxt.textContent=B?B.s+" Card":"UPI";mb.append(mbTxt);badges.append(mb);
+  if(s.tag){
+   const tg=document.createElement("button");tg.type="button";tg.className="ltag";tg.textContent="#"+s.tag;
+   tg.title="Edit tag & details";tg.onclick=e=>{e.stopPropagation();openSaveModalEdit(s)};badges.append(tg);
+  }
+  const rt=document.createElement("div");rt.className="lib-rtools";
+  const sw=document.createElement("button");sw.type="button";sw.className="lib-sw";sw.dataset.d=s.d||"emerald";
+  sw.setAttribute("aria-label","Switch theme");sw.title="Theme: "+(DN[s.d]||"Emerald Aurora")+" (tap to switch)";
+  sw.onclick=e=>{e.stopPropagation();cycleItemDesign(s.id)};
+  const pin=document.createElement("button");pin.type="button";pin.className="lib-pin";pin.setAttribute("aria-pressed",String(!!s.fav));
+  pin.setAttribute("aria-label",s.fav?"Unpin":"Pin to top");pin.textContent=s.fav?"★":"☆";
+  pin.onclick=e=>{e.stopPropagation();togglePin(s.id)};
+  rt.append(sw,pin);hd.append(badges,rt);
+
+  // Body
+  const body=document.createElement("div");body.className="lib-body";
+  body.onclick=()=>panReq?openInEditor(s.id,true):openQrModal(s.id);
+  if(panReq){
+   const lk=document.createElement("div");lk.className="lib-lock";lk.textContent="🔒";lk.title="Card number never stored";body.append(lk);
+  }else{
+   const qw=document.createElement("div");qw.className="lib-qrwrap";
+   const cv=document.createElement("canvas");cv.className="lib-qr";cv.width=136;cv.height=136;
+   drawMiniQr(cv,s);qw.append(cv);body.append(qw);
+  }
+  const info=document.createElement("div");info.className="lib-info";
+  const nm=document.createElement("div");nm.className="lib-name";nm.textContent=savedTitle(s);
+  const vp=document.createElement("div");vp.className="lib-vpa";
+  vp.textContent=panReq?(B.s+" •••• "+s.l4):s.m==="cc"?(B.s+" •••• "+s.l4+" · "+maskId(savedVpa(s))):s.vpa;
+  const meta=document.createElement("div");meta.className="lib-meta";
+  const am=document.createElement("span");am.className="lib-amt"+(s.am?"":" any");
+  am.textContent=s.am?"₹ "+Number(s.am).toLocaleString("en-IN",{minimumFractionDigits:2}):"Any amount";
+  meta.append(am);
+  if(s.note){const nt=document.createElement("span");nt.className="lib-note";nt.textContent="📝 "+s.note;meta.append(nt)}
+  if(s.uses){const us=document.createElement("span");us.className="lib-uses";us.textContent="· "+s.uses+"×";meta.append(us)}
+  info.append(nm,vp,meta);
+  if(panReq){const pn=document.createElement("div");pn.className="lib-pan";pn.textContent="Tap to enter card # & generate";info.append(pn)}
+  body.append(info);
+
+  // Direct Action Bar
+  const acts=document.createElement("div");acts.className="lib-acts";
+  const bEdit=document.createElement("button");bEdit.type="button";bEdit.textContent="✏️ Edit";bEdit.onclick=()=>openInEditor(s.id,false);
+  const bShare=document.createElement("button");bShare.type="button";bShare.className="la-pri";bShare.textContent="💬 Share";bShare.onclick=()=>directShareItem(s);
+  const bDl=document.createElement("button");bDl.type="button";bDl.textContent="📥 JPG";bDl.onclick=()=>directDownloadJpg(s);
+  const bMore=document.createElement("button");bMore.type="button";bMore.textContent="⋯ More";bMore.onclick=()=>openActionSheet(s.id);
+  acts.append(bEdit,bShare,bDl,bMore);
+
+  card.append(hd,body,acts);grid.append(card);
+ });
+}
+
+// Search, filter, sort listeners
+$("lib-q").addEventListener("input",e=>{libQuery=e.target.value;renderLibrary()});
+$("lib-qclr").addEventListener("click",()=>{libQuery="";$("lib-q").value="";renderLibrary()});
+$("lib-filters").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;libFilter=b.dataset.f;buzz();renderLibrary()});
+$("lib-sort").addEventListener("change",e=>{libSort=e.target.value;renderLibrary()});
+$("lib-new").addEventListener("click",()=>{clearEditor({silent:true});setTab("upi")});
+$("lib-e-new").addEventListener("click",()=>{clearEditor({silent:true});setTab("upi")});
+const trigLibScan=()=>{ac();qrTarget="library";qf.click()};
+$("lib-scan").addEventListener("click",trigLibScan);
+$("lib-e-scan").addEventListener("click",trigLibScan);
+$("lib-e-rst").addEventListener("click",()=>{libFilter="all";libTag="";libQuery="";$("lib-q").value="";renderLibrary()});
+
+/* ---------- Modal 1: Instant QR Preview & Quick Amount ---------- */
+function redrawModal(){
+ if(!qmItem||$("qr-modal").classList.contains("hide"))return;
+ const r=savedToRecord(qmItem,qmAmt);if(!r)return;
+ renderCardToCanvas($("m-cv"),qrOf(uriOf(r),"M"),r,qmDesign);
+ $("qm-themes").querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.d===qmDesign)));
+ const normAmt=/^\d{1,8}(\.\d{1,2})?$/.test(qmAmt)&&+qmAmt>0?(+qmAmt).toFixed(2):"";
+ $("qm-saveamt").classList.toggle("hide",normAmt===(qmItem.am||""));
+ document.querySelectorAll("#qr-modal .chip").forEach(c=>c.classList.toggle("on",qmAmt.replace(/,/g,"")===c.dataset.ma));
+}
+function openQrModal(id){
+ const s=getSaved().find(x=>x.id===id);if(!s)return;
+ if(needsPan(s)){openInEditor(id,true);return}
+ qmItem=s;qmDesign=s.d||"emerald";qmAmt=s.am||"";
+ $("qm-ttl").textContent=savedTitle(s);
+ $("qm-amt").value=qmAmt;
+ $("qr-modal").classList.remove("hide");
+ fontsP.then(()=>redrawModal());
+ buzz();
+}
+function closeQrModal(){$("qr-modal").classList.add("hide");qmItem=null}
+$("qm-cls").addEventListener("click",closeQrModal);
+$("qr-modal").addEventListener("click",e=>{if(e.target===$("qr-modal"))closeQrModal()});
+$("qm-themes").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b||!qmItem)return;qmDesign=b.dataset.d;
+ const a=getSaved(),i=a.findIndex(x=>x.id===qmItem.id);if(i>=0){a[i].d=qmDesign;a[i].updatedAt=Date.now();putSaved(a);qmItem=a[i];if(activeTab==="lib")renderLibrary()}
+ buzz();redrawModal()});
+$("qm-amt").addEventListener("input",e=>{qmAmt=e.target.value.trim().replace(/,/g,"");redrawModal()});
+$("qm-rst").addEventListener("click",()=>{qmAmt=qmItem?qmItem.am||"":"";$("qm-amt").value=qmAmt;redrawModal()});
+document.querySelectorAll("#qr-modal .chip").forEach(b=>b.addEventListener("click",()=>{qmAmt=qmAmt===b.dataset.ma?"":b.dataset.ma;$("qm-amt").value=qmAmt;buzz();redrawModal()}));
+$("qm-saveamt").addEventListener("click",()=>{if(!qmItem)return;const a=getSaved(),i=a.findIndex(x=>x.id===qmItem.id);if(i<0)return;
+ const v=qmAmt.replace(/,/g,"").trim();if(v&&(!/^\d{1,8}(\.\d{1,2})?$/.test(v)||+v<=0)){toast("Enter a valid amount");return}
+ a[i].am=v?(+v).toFixed(2):"";a[i].updatedAt=Date.now();putSaved(a);qmItem=a[i];toast("💾 Default amount updated");if(activeTab==="lib")renderLibrary();redrawModal()});
+$("qm-open").addEventListener("click",()=>{if(qmItem)directOpenUpi(qmItem,qmAmt)});
+$("qm-jpg").addEventListener("click",()=>{if(qmItem)directDownloadJpg(qmItem,qmAmt,qmDesign)});
+$("qm-share").addEventListener("click",()=>{if(qmItem)directShareItem(qmItem,qmAmt,qmDesign)});
+$("qm-svg").addEventListener("click",()=>{if(qmItem)directDownloadSvg(qmItem,qmAmt)});
+$("qm-plink").addEventListener("click",async()=>{if(!qmItem)return;const id=qmItem.id,r=savedToRecord(qmItem,qmAmt);if(!r)return;toast(await copyText(uriOf(r))?"🔗 Pay link copied":"Copy failed");recordUsage(id)});
+$("qm-edit").addEventListener("click",()=>{if(!qmItem)return;const id=qmItem.id;closeQrModal();openInEditor(id,false)});
+
+/* ---------- Modal 2: Save / Import QR / Edit Metadata ---------- */
+function syncSaveModalUi(){
+ $("sm-themes").querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.d===smDraft.d)));
+ const t=$("sm-tag").value.trim();
+ $("sm-tags").querySelectorAll("button").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.t===t)));
+}
+function openSaveModalFromParsed(p){
+ const cv=ccFromVpa(p.vpa),a=p.am.replace(/,/g,""),am=/^\d{1,8}(\.\d{1,2})?$/.test(a)&&+a>0?(+a).toFixed(2):"";
+ if(cv){
+  const B=BANKS.find(b=>b.id===cv.bank)||BANKS[0];
+  smDraft={mode:"import",id:uid(),m:"cc",b:B.id,iv:cv.iv||"m",mob:cv.mob||"",l4:cv.l4||(cv.pan?cv.pan.slice(-4):""),pan:cv.pan||"",name:clean(p.name||B.cn).slice(0,50),am,note:clean(p.note||"").slice(0,50),d:"emerald",show:true,tag:"Bills",fav:false};
+  $("sm-addr").textContent="💳 "+B.n+" •••• "+smDraft.l4+(cv.pan?" (card # won't be saved)":"");
+ }else{
+  smDraft={mode:"import",id:uid(),m:"upi",t:"vpa",vpa:p.vpa.slice(0,100),name:clean(p.name||"").slice(0,50),am,note:clean(p.note||"").slice(0,50),d:"emerald",show:true,tag:"",fav:false};
+  $("sm-addr").textContent="📲 "+smDraft.vpa;
+ }
+ $("sm-ttl").textContent="📷 Save Scanned QR to Library";
+ $("sm-name").value=smDraft.name;$("sm-amt").value=smDraft.am;$("sm-note").value=smDraft.note;$("sm-tag").value=smDraft.tag;
+ $("sm-show").checked=true;$("sm-fav").checked=false;$("sm-edit").classList.remove("hide");
+ syncSaveModalUi();$("save-modal").classList.remove("hide");playSound("ok");buzz();
+}
+function openSaveModalEdit(s){
+ smDraft={...s,mode:"meta"};
+ $("sm-ttl").textContent="🏷️ Edit Card Label & Theme";
+ $("sm-addr").textContent=needsPan(s)?"🔒 Card # not stored (privacy)":(s.m==="cc"?maskId(savedVpa(s)):s.vpa);
+ $("sm-name").value=s.name||"";$("sm-amt").value=s.am||"";$("sm-note").value=s.note||"";$("sm-tag").value=s.tag||"";
+ $("sm-show").checked=s.show!==false;$("sm-fav").checked=!!s.fav;$("sm-edit").classList.add("hide");
+ syncSaveModalUi();$("save-modal").classList.remove("hide");
+}
+const closeSaveModal=()=>{$("save-modal").classList.add("hide");smDraft=null};
+$("sm-cls").addEventListener("click",closeSaveModal);
+$("save-modal").addEventListener("click",e=>{if(e.target===$("save-modal"))closeSaveModal()});
+$("sm-tag").addEventListener("input",syncSaveModalUi);
+$("sm-tags").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;$("sm-tag").value=b.dataset.t;syncSaveModalUi()});
+$("sm-themes").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b||!smDraft)return;smDraft.d=b.dataset.d;syncSaveModalUi()});
+$("sm-edit").addEventListener("click",()=>{
+ if(!smDraft)return;
+ const p={vpa:smDraft.m==="cc"?(smDraft.pan?BANKS.find(b=>b.id===smDraft.b).mk(smDraft.pan):savedVpa(smDraft)):smDraft.vpa,name:$("sm-name").value,am:$("sm-amt").value,note:$("sm-note").value};
+ if(THEMES[smDraft.d]){design=smDraft.d;store.set("dupi.design",design)}
+ closeSaveModal();applyPay(p,"qr");
+});
+$("sm-save").addEventListener("click",()=>{
+ if(!smDraft)return;
+ const name=clean($("sm-name").value).slice(0,50);
+ if(smDraft.m==="upi"&&!name){toast("Enter a display name");$("sm-name").focus();return}
+ if(smDraft.m==="upi"&&/@aadhaar\.npci$/i.test(smDraft.vpa)){toast("🔒 Aadhaar QRs aren't saved");return}
+ const a=$("sm-amt").value.trim().replace(/,/g,"");
+ if(a&&(!/^\d{1,8}(\.\d{1,2})?$/.test(a)||+a<=0)){toast("Enter a valid amount");$("sm-amt").focus();return}
+ const item=normalizeSavedItem({...smDraft,name,am:a?(+a).toFixed(2):"",note:clean($("sm-note").value).slice(0,50),tag:clean($("sm-tag").value).slice(0,20),show:$("sm-show").checked,fav:$("sm-fav").checked,updatedAt:Date.now()});
+ if(!item){toast("Could not save this QR");return}
+ const ok=upsertSaved(item,smDraft.mode==="import");
+ if(ok){closeSaveModal();buzz();playSound("tick");toast("⭐ Saved to Library");if(activeTab==="lib")renderLibrary()}
+});
+
+/* ---------- Modal 3: Card Action Sheet ---------- */
+function openActionSheet(id){
+ const s=getSaved().find(x=>x.id===id);if(!s)return;
+ actItemId=id;$("am-ttl").textContent=savedTitle(s);
+ const list=$("am-list");list.textContent="";
+ const pan=needsPan(s);
+ const actions=[
+  !pan&&["👁️ Full QR Card & Quick ₹",()=>{closeActionSheet();openQrModal(s.id)}],
+  !pan&&["🚀 Pay in UPI App",()=>{closeActionSheet();directOpenUpi(s)}],
+  !pan&&["💬 Share JPG + UPI Link",()=>{closeActionSheet();directShareItem(s)}],
+  !pan&&["📥 Download JPG",()=>{closeActionSheet();directDownloadJpg(s)}],
+  !pan&&["🧩 Download SVG",()=>{closeActionSheet();directDownloadSvg(s)}],
+  !pan&&["🔗 Copy UPI Pay Link",async()=>{closeActionSheet();toast(await copyText(uriOf(savedToRecord(s)))?"🔗 Pay link copied":"Copy failed")}],
+  !pan&&["📋 Copy UPI ID",async()=>{closeActionSheet();toast(await copyText(savedVpa(s))?"📋 UPI ID copied":"Copy failed")}],
+  ["✏️ Open in Edit Window",()=>{closeActionSheet();openInEditor(s.id,false)}],
+  ["🏷️ Edit Label, Tag & Theme",()=>{closeActionSheet();openSaveModalEdit(s)}],
+  [s.fav?"☆ Unpin from Top":"★ Pin to Top",()=>{closeActionSheet();togglePin(s.id)}],
+  ["📑 Duplicate Card",()=>{closeActionSheet();duplicateItem(s.id)}],
+  ["🗑️ Delete from Library",()=>{closeActionSheet();deleteLibraryItem(s.id)},true]
+ ].filter(Boolean);
+ actions.forEach(([label,fn,danger])=>{
+  const b=document.createElement("button");b.type="button";b.textContent=label;
+  if(danger)b.className="danger";
+  b.onclick=fn;list.append(b);
+ });
+ $("act-modal").classList.remove("hide");buzz();
+}
+function closeActionSheet(){$("act-modal").classList.add("hide");actItemId=null}
+$("am-cls").addEventListener("click",closeActionSheet);
+$("act-modal").addEventListener("click",e=>{if(e.target===$("act-modal"))closeActionSheet()});
+
+/* ---------- Modal 4: Backup & Restore ---------- */
+function openBakModal(){
+ bakConfirm=false;$("bak-clr").textContent="🗑️ Clear Entire Library";
+ $("bak-modal").classList.remove("hide");
+}
+const closeBakModal=()=>{$("bak-modal").classList.add("hide");bakConfirm=false};
+$("lib-bak").addEventListener("click",openBakModal);
+$("bm-cls").addEventListener("click",closeBakModal);
+$("bak-modal").addEventListener("click",e=>{if(e.target===$("bak-modal"))closeBakModal()});
+$("bak-exp").addEventListener("click",()=>{
+ const a=getSaved();if(!a.length){toast("Library is empty");return}
+ const payload=JSON.stringify({app:"DynamicUPIQR",version:6,exported:new Date().toISOString(),items:a},null,2);
+ const d=new Date().toISOString().slice(0,10);
+ save(new Blob([payload],{type:"application/json"}),`dynamic-upi-qr-library-${d}.json`);
+ buzz();playSound("tick");toast(`📤 Exported ${a.length} QR${a.length===1?"":"s"}`);closeBakModal();
+});
+$("bak-imp").addEventListener("click",()=>$("lib-json-in").click());
+$("lib-json-in").addEventListener("change",async e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ try{
+  const parsed=JSON.parse(await f.text());
+  const rawArr=Array.isArray(parsed)?parsed:(Array.isArray(parsed&&parsed.items)?parsed.items:null);
+  if(!rawArr){toast("❌ Invalid backup file");return}
+  const curA=getSaved(),key=o=>JSON.stringify([o.m,o.b,o.iv,o.mob,o.l4,o.name,o.vpa,o.am,o.note]);
+  const seen=new Set(curA.map(key));let added=0;
+  for(const r of rawArr){
+   const n=normalizeSavedItem(r);
+   if(n&&!seen.has(key(n))){n.id=uid();seen.add(key(n));curA.unshift(n);added++}
+  }
+  if(added&&putSaved(curA)){playSound("ok");toast(`📥 Imported ${added} new QR${added===1?"":"s"}`);renderLibrary();closeBakModal()}
+  else if(!added)toast("ℹ️ All QRs in that backup are already in Library");
+ }catch{toast("❌ Could not read backup JSON")}
+});
+$("bak-clr").addEventListener("click",()=>{
+ const a=getSaved();if(!a.length){toast("Library is already empty");return}
+ if(!bakConfirm){bakConfirm=true;$("bak-clr").textContent="⚠️ Tap again to permanently clear all "+a.length+" QRs";return}
+ const snap=[...a];putSaved([]);setEditTarget(null);renderLibrary();closeBakModal();
+ toast("🗑️ Library cleared",{label:"↩ Undo",fn:()=>{putSaved(snap);renderLibrary()}});
+});
+
+/* ---------- PWA install, handle hints, pay page, Android bridge ---------- */
 let dip;const ib=$("install");
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();dip=e;ib.classList.remove("hide")});
 ib.addEventListener("click",async()=>{if(dip){dip.prompt();try{await dip.userChoice}catch{}dip=null;ib.classList.add("hide")}else toast("📲 Tap Share, then Add to Home Screen")});
 addEventListener("appinstalled",()=>{ib.classList.add("hide");toast("🎉 App installed")});
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia("(display-mode: standalone)").matches)ib.classList.remove("hide");
 
-
-/* ---------- Extras: handle hint, pay-link copy, header refresh ---------- */
 const HAPP={okaxis:"Google Pay",oksbi:"Google Pay",okhdfcbank:"Google Pay",okicici:"Google Pay",ybl:"PhonePe",ibl:"PhonePe",axl:"PhonePe",paytm:"Paytm",ptyes:"Paytm",ptsbi:"Paytm",pthdfc:"Paytm",apl:"Amazon Pay",upi:"BHIM",sbi:"SBI Pay",icici:"iMobile Pay",hdfcbank:"HDFC Bank",axisbank:"Axis Bank",pnb:"PNB",kotak:"Kotak",indus:"IndusInd",federal:"Federal Bank",airtel:"Airtel Payments Bank",jio:"JioPay",freecharge:"Freecharge",barodampay:"Bank of Baroda",unionbank:"Union Bank",postbank:"India Post",aubank:"AU Bank",idfcbank:"IDFC FIRST",yesbank:"YES Bank"};
 function vHint(){const h=$("h-vpa");if(!h)return;const v=el.vpa.value.trim();if(!VPA_X.test(v)){h.textContent="";return}const a=HAPP[v.split("@")[1].toLowerCase()];h.textContent=a?"✓ "+a+" handle":"ℹ️ Unusual handle – double-check the spelling";h.style.color=a?"var(--brand)":"#b45309"}
-$("b-plink").addEventListener("click",async()=>{if(!cur)return;buzz();playSound("tick");toast(await copyText(payLink(cur.r))?"🔗 Pay link copied – opens the UPI app":"Copy failed")});
 $("home").addEventListener("click",e=>{if(!location.search&&!location.hash){e.preventDefault();document.body.classList.add("leaving");setTimeout(()=>location.reload(),190)}});
 
-/* ---------- Pay page: what a payer sees when they open a shared link ---------- */
 function initPay(){
  const P=new URLSearchParams(location.search),vpa=(P.get("pa")||"").trim(),pn=clean(P.get("pn")||""),a=(P.get("am")||"").replace(/,/g,""),tn=clean(P.get("tn")||"");
  const amOk=/^\d{1,8}(\.\d{1,2})?$/.test(a)&&+a>0,am=amOk?(+a).toFixed(2):"",cv=ccFromVpa(vpa),B=cv?BANKS.find(b=>b.id===cv.bank):null,st=$("pay-st"),mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
- document.documentElement.dataset.mode=cv?"cc":"upi";{const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=cv?"#5b3fd6":"#0f766e"}
+ document.documentElement.dataset.mode=cv?"cc":"upi";syncSystemBars();
  $("pay-edit").href=location.pathname+"?edit=1&"+location.search.slice(1);
  if(!VPA_X.test(vpa)){$("pay-to").textContent="This payment link isn't valid";$("pay-sm").textContent="Oops";["pay-go","pay-idb","pay-appsw"].forEach(i=>$(i).classList.add("hide"));$("pay-note").textContent="Ask the sender for a new link.";return}
  const name=pn||(B?B.cn:"Payee"),u=uriOf({vpa,name,am,note:tn}),L=window.UPI_LOGOS||{};
@@ -625,24 +1452,35 @@ function initPay(){
  $("pay-note").textContent=tn?"📝 "+tn:"";
  if(L.upi){const i=$("pay-upi");i.src=L.upi.src;i.classList.remove("hide")}
  $("pay-vpa").textContent=cv?maskId(vpa):vpa;
-  $("pay-copy").onclick=async()=>{toast(await copyText(vpa)?"📋 UPI ID copied":"Long-press the ID to copy")};
+ $("pay-copy").onclick=async()=>{toast(await copyText(vpa)?"📋 UPI ID copied":"Long-press the ID to copy")};
  let hT=0;const go=url=>{st.textContent="🚀 Opening your UPI app…";location.href=url;clearTimeout(hT);hT=setTimeout(()=>{st.textContent=B&&B.id==="sbi"?"Didn't open? Use the BHIM SBI Pay or YONO SBI app.":"Didn't open? Tap an app below, or install Google Pay, PhonePe or Paytm."},2600)};
  const q=u.slice(u.indexOf("?")),apps=[["gpay","Google Pay","gpay://upi/pay"],["phonepe","PhonePe","phonepe://pay"],["paytm","Paytm","paytmmp://pay"],["bhim","BHIM / other","upi://pay"]];
  $("pay-go").onclick=()=>go(u);$("pay-go").dataset.uri=u;
  apps.forEach(([k,n,sc])=>{const b=document.createElement("button");b.type="button";b.dataset.uri=sc+q;b.setAttribute("aria-label","Pay with "+n);if(L[k]){const i=document.createElement("img");i.alt="";i.src=L[k].src;b.append(i)}const s=document.createElement("span");s.textContent=n;b.append(s);b.onclick=()=>go(b.dataset.uri);$("pay-apps").append(b)});
  if(mobile){setTimeout(()=>go(u),900);document.addEventListener("visibilitychange",()=>{st.textContent=document.hidden?"✅ Opened your UPI app":"Back here? You can close this tab once your payment is done."})}
  else{$("pay-go").classList.add("hide");$("pay-appsw").classList.add("hide");$("pay-qr").classList.remove("hide");st.textContent="Open this link on your phone to pay with a UPI app.";
-  const cvs=$("pay-cv"),x=cvs.getContext("2d"),qq=qrOf(u,"M"),n=qq.getModuleCount(),cell=Math.floor(288/n),qs=cell*n,o=(320-qs)/2;x.fillStyle="#fff";x.fillRect(0,0,320,320);payRedraw=()=>{x.fillStyle="#fff";x.fillRect(0,0,320,320);x.fillStyle="#000";for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(qq.isDark(i,j))x.fillRect(o+j*cell,o+i*cell,cell,cell);centerLogo(x,160,160,Math.round(qs*.18))};payRedraw()}}
+  const cvs=$("pay-cv"),x=cvs.getContext("2d"),qq=qrOf(u,"M"),n=qq.getModuleCount(),cell=Math.floor(288/n),qs=cell*n,o=(320-qs)/2;x.fillStyle="#fff";x.fillRect(0,0,320,320);payRedraw=()=>{x.fillStyle="#fff";x.fillRect(0,0,320,320);x.fillStyle="#000";for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(qq.isDark(i,j))x.fillRect(o+j*cell,o+i*cell,cell,cell);centerLogo(x,160,160,Math.round(qs*.18))};payRedraw()}
+}
 
-/* ---------- Fonts & app extras ---------- */
 const fontsP=(document.fonts&&document.fonts.load)?Promise.all(["800 60px Sora","700 40px Sora","600 40px Inter","500 30px Inter","700 22px Inter","800 80px Sora"].map(f=>document.fonts.load(f,"₹ABCabc0123"))).catch(()=>{}):Promise.resolve();
-fontsP.then(()=>{if(cur){need=true;drawNow()}});
+fontsP.then(()=>{if(cur){need=true;drawNow()}redrawModal()});
 if(APP){$("b-print").classList.add("hide");document.documentElement.classList.add("inapp")}
 {const ak=$("apk");if(ak&&!APP&&/Android/i.test(navigator.userAgent))ak.classList.remove("hide")}
 
-/* ---------- Android: QR shared from the Gallery + in-app updates ---------- */
+/* ---------- Android native hooks, updates & theme ---------- */
+window.dupiBack=function(){
+ if(!$("act-modal").classList.contains("hide")){closeActionSheet();return true}
+ if(!$("save-modal").classList.contains("hide")){closeSaveModal();return true}
+ if(!$("bak-modal").classList.contains("hide")){closeBakModal();return true}
+ if(!$("qr-modal").classList.contains("hide")){closeQrModal();return true}
+ if(activeTab==="lib"){setTab(lastGenTab);return true}
+ return false;
+};
+addEventListener("keydown",e=>{if(e.key==="Escape")window.dupiBack()});
+
 window.dupiSharedImage=function(){if(!(APP&&APP.takeSharedImage))return;let b="";try{b=APP.takeSharedImage()}catch{}if(!b)return;
- try{const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);handleFile(new File([u],"shared.jpg",{type:"image/jpeg"}))}catch{toast("Could not open the shared image")}};
+ try{const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);qrTarget=activeTab==="lib"?"library":"editor";handleFile(new File([u],"shared.jpg",{type:"image/jpeg"}))}catch{toast("Could not open the shared image")}};
+
 const UPD_URL="https://therjmali.github.io/dynamic-upi-qr-code/downloads/latest.json";
 async function checkUpdate(manual){
  if(!APP||!APP.versionCode)return;
@@ -655,7 +1493,15 @@ function showUpdate(j){const b=$("upd");$("upd-t").textContent="Update available
  $("upd-later").onclick=()=>{store.set("dupi.updskip",String(j.versionCode));store.set("dupi.updskipt",String(Date.now()));b.classList.add("hide")}}
 if(APP){$("appf").classList.remove("hide");try{$("ver").textContent="Dynamic UPI QR Code · v"+VER+(APP.versionCode?" (build "+APP.versionCode()+")":"")}catch{}
  $("chk").addEventListener("click",e=>{e.preventDefault();checkUpdate(true)})}
-const th=$("theme"),root=document.documentElement,applyT=t=>root.dataset.theme=t;
+
+const th=$("theme"),root=document.documentElement;
+function syncSystemBars(){
+ const dark=root.dataset.theme==="dark",cc=document.documentElement.dataset.mode==="cc";
+ const status=dark?"#070d12":cc?"#5b3fd6":"#0f766e",nav=dark?"#070d12":"#f4f7fb";
+ const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=status;
+ if(APP&&APP.setThemeColor){try{APP.setThemeColor(status,nav,dark)}catch{}}
+}
+const applyT=t=>{root.dataset.theme=t;syncSystemBars()};
 applyT(store.get(TKEY)==="dark"?"dark":"light");
 th.onclick=()=>{const t=root.dataset.theme=="dark"?"light":"dark";applyT(t);store.set(TKEY,t)};
 
@@ -666,7 +1512,12 @@ try{const P=new URLSearchParams(location.search);
  if(P.get("new")){Object.keys(el).forEach(k=>{if(k!="rem"&&k!="type"&&k!="hnd")el[k].value=""})}
  else if(!P.get("pa")){for(const v of[P.get("text"),P.get("url"),P.get("title")]){const p=v&&parsePay(v.trim().split(/\s+/).find(w=>/^(upi:|https?:)/i.test(w))||v);if(p&&p.vpa){setTimeout(()=>applyPay(p,"paste"),300);break}}}}catch{}
 try{const pa=new URLSearchParams(location.search).get("pa");if(pa&&ccFromVpa(pa)&&new URLSearchParams(location.search).get("edit")){const P=new URLSearchParams(location.search);setTimeout(()=>applyPay({vpa:pa,name:P.get("pn")||"",am:P.get("am")||"",note:P.get("tn")||""},"paste"),80)}}catch{}
-layout();render();renderSaved();setTimeout(()=>{centerBank();railFades()},80);
+
+const urlTab=new URLSearchParams(location.search).get("tab");
+const initTab=urlTab==="lib"?"lib":(urlTab==="cc"?"cc":(urlTab==="upi"?"upi":mode));
+syncCounts();
+setTab(initTab,{silent:true,scrollTop:false,instant:true,keepEdit:true});
+setTimeout(()=>{centerBank();railFades()},80);
 if(document.documentElement.classList.contains("payview"))initPay();
 if(APP){setTimeout(()=>{window.dupiSharedImage()},350);setTimeout(()=>checkUpdate(false),2500)}
 if(!APP&&"serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));

@@ -50,7 +50,7 @@ import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Dynamic UPI QR Code - Android app (v5.5).
+ * Dynamic UPI QR Code - Android app (v6.0).
  * Hosts the bundled web app in a WebView, fully offline, with native save / share / paste / update helpers.
  *
  * Startup is deliberately defensive: nothing here registers broadcast receivers or touches APIs that
@@ -60,7 +60,7 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.local";
     private static final String ORIGIN = "https://" + HOST + "/index.html";
     private static final String WEB_FALLBACK = "https://therjmali.github.io/dynamic-upi-qr-code/";
-    private static final String VERSION_FALLBACK = "5.5";
+    private static final String VERSION_FALLBACK = "6.0";
     private static final int REQ_FILE = 71;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -134,8 +134,29 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (web != null && web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        if (web == null) {
+            super.onBackPressed();
+            return;
+        }
+        try {
+            web.evaluateJavascript("window.dupiBack?window.dupiBack():false", new ValueCallback<String>() {
+                public void onReceiveValue(String val) {
+                    if ("true".equals(val)) return;
+                    if (web != null && web.canGoBack()) {
+                        web.goBack();
+                    } else {
+                        try {
+                            MainActivity.super.onBackPressed();
+                        } catch (Throwable t) {
+                            finish();
+                        }
+                    }
+                }
+            });
+        } catch (Throwable t) {
+            if (web.canGoBack()) web.goBack();
+            else super.onBackPressed();
+        }
     }
 
     @Override
@@ -468,11 +489,20 @@ public class MainActivity extends Activity {
         public boolean onShowFileChooser(WebView w, ValueCallback<Uri[]> cb, FileChooserParams p) {
             if (fileCb != null) fileCb.onReceiveValue(null);
             fileCb = cb;
+            boolean wantsJson = false;
+            if (p != null && p.getAcceptTypes() != null) {
+                for (String t : p.getAcceptTypes()) {
+                    if (t != null && (t.contains("json") || "*/*".equals(t))) {
+                        wantsJson = true;
+                        break;
+                    }
+                }
+            }
             Intent i = new Intent(Intent.ACTION_GET_CONTENT);
             i.addCategory(Intent.CATEGORY_OPENABLE);
-            i.setType("image/*");
+            i.setType(wantsJson ? "*/*" : "image/*");
             try {
-                startActivityForResult(Intent.createChooser(i, "Choose a QR image"), REQ_FILE);
+                startActivityForResult(Intent.createChooser(i, wantsJson ? "Choose backup JSON file" : "Choose a QR image"), REQ_FILE);
             } catch (Exception e) {
                 fileCb = null;
                 cb.onReceiveValue(null);
@@ -493,15 +523,31 @@ public class MainActivity extends Activity {
 
     private Uri store(String name, String mimeType, byte[] data, boolean image) throws IOException {
         ContentResolver r = getContentResolver();
-        ContentValues v = new ContentValues();
-        v.put("_display_name", name);
-        v.put("mime_type", mimeType);
-        v.put("relative_path", image ? "Pictures/Dynamic UPI QR" : "Download/Dynamic UPI QR");
-        v.put("is_pending", 1);
         Uri col = image ? MediaStore.Images.Media.EXTERNAL_CONTENT_URI : Uri.parse("content://media/external/downloads");
-        Uri u = r.insert(col, v);
+        String rel = image ? "Pictures/Dynamic UPI QR" : "Download/Dynamic UPI QR";
+        Uri u = null;
+        String usedMime = mimeType;
+        try {
+            ContentValues v = new ContentValues();
+            v.put("_display_name", name);
+            v.put("mime_type", usedMime);
+            v.put("relative_path", rel);
+            v.put("is_pending", 1);
+            u = r.insert(col, v);
+        } catch (Throwable ignored) {
+            u = null;
+        }
+        if (u == null && !image && !"application/octet-stream".equals(usedMime)) {
+            ContentValues v = new ContentValues();
+            v.put("_display_name", name);
+            v.put("mime_type", "application/octet-stream");
+            v.put("relative_path", rel);
+            v.put("is_pending", 1);
+            u = r.insert(col, v);
+        }
         if (u == null) throw new IOException("insert failed");
         OutputStream os = r.openOutputStream(u);
+        if (os == null) throw new IOException("openOutputStream failed");
         try {
             os.write(data);
         } finally {
@@ -549,6 +595,27 @@ public class MainActivity extends Activity {
             runOnUiThread(new Runnable() {
                 public void run() {
                     beginUpdate(url, sha, name);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void setThemeColor(final String statusHex, final String navHex, final boolean dark) {
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    try {
+                        android.view.Window w = getWindow();
+                        w.setStatusBarColor(Color.parseColor(statusHex));
+                        w.setNavigationBarColor(Color.parseColor(navHex));
+                        View d = w.getDecorView();
+                        int vis = d.getSystemUiVisibility();
+                        vis &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                        if (dark) vis &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                        else vis |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                        d.setSystemUiVisibility(vis);
+                    } catch (Throwable t) {
+                        // ignore on OEMs restricting system bar colors
+                    }
                 }
             });
         }
