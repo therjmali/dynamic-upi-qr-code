@@ -1,14 +1,14 @@
 {
-  "versionName": "6.0",
-  "versionCode": 60,
-  "url": "https://therjmali.github.io/dynamic-upi-qr-code/downloads/Dynamic-UPI-QR-Code-v6.0.apk",
-  "sha256": "e7340da424bcb1009769a70c9dc57267548cd784cb81484000feaf34ac570a50",
-  "size": 489350,
+  "versionName": "6.1",
+  "versionCode": 61,
+  "url": "https://therjmali.github.io/dynamic-upi-qr-code/downloads/Dynamic-UPI-QR-Code-v6.1.apk",
+  "sha256": "bb3339210aa6707df97913b8aaa1660f71d221b6b712e0403790f25f6b5b1f28",
+  "size": 493446,
   "minAndroid": 10,
   "notes": [
-    "Bottom pills: UPI, Credit Card & Library",
-    "Full QR Library: direct share, JPG/SVG download & edit",
-    "New signing key: uninstall v5.5 before installing v6.0"
+    "iOS-inspired Liquid Glass UI across the whole app",
+    "Edge-to-edge translucent Android status bar & dynamic live status pill",
+    "Crystal Glass 4th QR theme & 1-tap fullscreen QR presentation"
   ],
   "published": "2026-12-08"
 }

@@ -2,11 +2,11 @@
 # Builds a release of the Dynamic UPI QR Code Android app, signs it, and writes downloads/latest.json
 # (the file installed apps read to offer "Update available").
 # Supports both standard Linux SDK (android-23.jar + dx) and Termux (android_stubs_v11.jar + d8 + aapt2).
-# Usage: VNAME=6.0 VCODE=60 KS=path/to/keystore KSPASS=password ./build-apk.sh
+# Usage: VNAME=6.1 VCODE=61 KS=path/to/keystore KSPASS=password ./build-apk.sh
 set -euo pipefail
 cd "$(dirname "$0")"
-VNAME="${VNAME:-6.0}"; VCODE="${VCODE:-60}"
-NOTES="${NOTES:-Bottom pill navigation for UPI, Credit Card & Library|Full QR Library with direct share, JPG/SVG download, quick preview & edit|JSON backup/restore, tags, pinning & Android system bar theming}"
+VNAME="${VNAME:-6.1}"; VCODE="${VCODE:-61}"
+NOTES="${NOTES:-iOS-inspired Liquid Glass UI across the whole app|Edge-to-edge translucent Android status bar & dynamic live status pill|Crystal Glass 4th QR theme & 1-tap fullscreen QR presentation}"
 SITE=".."; OUT="build"
 JAR="${ANDROID_JAR:-/usr/share/java/com.android.android-23.jar}"
 DX="${DX_JAR:-/usr/share/java/com.android.dx.jar}"

@@ -22,7 +22,11 @@ import android.os.Handler;
 import android.os.Looper;
 import android.provider.MediaStore;
 import android.util.Base64;
+import android.view.DisplayCutout;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowInsets;
+import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -50,8 +54,8 @@ import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Dynamic UPI QR Code - Android app (v6.0).
- * Hosts the bundled web app in a WebView, fully offline, with native save / share / paste / update helpers.
+ * Dynamic UPI QR Code - Android app (v6.1).
+ * Hosts the bundled web app in a WebView, fully offline, with edge-to-edge Liquid Glass system bars and native helpers.
  *
  * Startup is deliberately defensive: nothing here registers broadcast receivers or touches APIs that
  * newer Android versions restrict, and any unexpected failure is recorded and shown instead of silently exiting.
@@ -60,13 +64,15 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.local";
     private static final String ORIGIN = "https://" + HOST + "/index.html";
     private static final String WEB_FALLBACK = "https://therjmali.github.io/dynamic-upi-qr-code/";
-    private static final String VERSION_FALLBACK = "6.0";
+    private static final String VERSION_FALLBACK = "6.1";
+    private static final float WEB_SCALE = 0.88f;
     private static final int REQ_FILE = 71;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private WebView web;
     private ValueCallback<Uri[]> fileCb;
     private volatile String pendingImage = "";   // QR image shared from Gallery, waiting for the web layer
+    private volatile String cachedInsets = "0,0,0,0";
     private String dlSha = "";
 
     // ---------------------------------------------------------------- lifecycle
@@ -74,9 +80,12 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         installCrashReporter();
+        setupEdgeToEdge();
         try {
             web = new WebView(this);
             web.setBackgroundColor(0xFFF4F7FB);
+            web.setFitsSystemWindows(false);
+            setupInsets();
             setContentView(web);
 
             WebSettings s = web.getSettings();
@@ -109,6 +118,68 @@ public class MainActivity extends Activity {
             return;
         }
         showLastCrash();
+    }
+
+    private void setupEdgeToEdge() {
+        try {
+            Window w = getWindow();
+            w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            w.setStatusBarColor(Color.TRANSPARENT);
+            w.setNavigationBarColor(Color.TRANSPARENT);
+            if (Build.VERSION.SDK_INT >= 29) {
+                w.setStatusBarContrastEnforced(false);
+                w.setNavigationBarContrastEnforced(false);
+            }
+            View d = w.getDecorView();
+            int vis = d.getSystemUiVisibility();
+            vis |= View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                 | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                 | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                 | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                 | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            d.setSystemUiVisibility(vis);
+        } catch (Throwable t) {
+            // ignore on restricted OEMs
+        }
+    }
+
+    private void setupInsets() {
+        final float density = getResources().getDisplayMetrics().density;
+        final float scale = Math.max(0.5f, density * WEB_SCALE);
+        web.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
+                try {
+                    int stableTop = insets.getStableInsetTop();
+                    int stableBottom = insets.getStableInsetBottom();
+                    int sysTop = insets.getSystemWindowInsetTop();
+                    int sysBottom = insets.getSystemWindowInsetBottom();
+                    int left = insets.getSystemWindowInsetLeft();
+                    int right = insets.getSystemWindowInsetRight();
+                    if (Build.VERSION.SDK_INT >= 28) {
+                        DisplayCutout dc = insets.getDisplayCutout();
+                        if (dc != null) {
+                            sysTop = Math.max(sysTop, dc.getSafeInsetTop());
+                            left = Math.max(left, dc.getSafeInsetLeft());
+                            right = Math.max(right, dc.getSafeInsetRight());
+                        }
+                    }
+                    int topPx = Math.max(sysTop, stableTop);
+                    boolean kb = (sysBottom - stableBottom) > (int) (100f * density);
+                    v.setPadding(0, 0, 0, kb ? sysBottom : 0);
+                    int sat = Math.round(topPx / scale);
+                    int sab = Math.round(stableBottom / scale);
+                    int sal = Math.round(left / scale);
+                    int sar = Math.round(right / scale);
+                    cachedInsets = sat + "," + sab + "," + sal + "," + sar;
+                    try {
+                        web.evaluateJavascript("window.dupiInsets&&window.dupiInsets(" + sat + "," + sab + "," + sal + "," + sar + ");window.dupiKb&&window.dupiKb(" + kb + ")", null);
+                    } catch (Throwable ignored) {}
+                    return insets.consumeSystemWindowInsets();
+                } catch (Throwable t) {
+                    return insets;
+                }
+            }
+        });
     }
 
     @Override
@@ -468,6 +539,16 @@ public class MainActivity extends Activity {
             }
         }
 
+        @Override
+        public void onPageFinished(WebView v, String url) {
+            try {
+                String[] parts = cachedInsets.split(",");
+                if (parts.length == 4) {
+                    v.evaluateJavascript("window.dupiInsets&&window.dupiInsets(" + parts[0] + "," + parts[1] + "," + parts[2] + "," + parts[3] + ")", null);
+                }
+            } catch (Throwable ignored) {}
+        }
+
         // UPI app links (upi://, gpay://, phonepe://, paytmmp://) and web links open in the right app.
         @Override
         public boolean shouldOverrideUrlLoading(WebView v, String url) {
@@ -600,18 +681,29 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public String insets() {
+            return cachedInsets;
+        }
+
+        @JavascriptInterface
         public void setThemeColor(final String statusHex, final String navHex, final boolean dark) {
             runOnUiThread(new Runnable() {
                 public void run() {
                     try {
-                        android.view.Window w = getWindow();
-                        w.setStatusBarColor(Color.parseColor(statusHex));
-                        w.setNavigationBarColor(Color.parseColor(navHex));
+                        if (web != null) web.setBackgroundColor(dark ? 0xFF070D12 : 0xFFF4F7FB);
+                        Window w = getWindow();
+                        w.setStatusBarColor(Color.TRANSPARENT);
+                        w.setNavigationBarColor(Color.TRANSPARENT);
                         View d = w.getDecorView();
                         int vis = d.getSystemUiVisibility();
-                        vis &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-                        if (dark) vis &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-                        else vis |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                        vis |= View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                             | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                             | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN;
+                        if (dark) {
+                            vis &= ~(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+                        } else {
+                            vis |= (View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+                        }
                         d.setSystemUiVisibility(vis);
                     } catch (Throwable t) {
                         // ignore on OEMs restricting system bar colors
